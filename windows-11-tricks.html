@@ -3,172 +3,189 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>15 Windows 11 Tricks Every User Should Know</title>
-
+<title>15 Windows 11 Tricks Every User Should Know | Nitesh Blog</title>
+<meta name="description" content="15 Windows 11 tricks every user should know — clipboard history, virtual desktops, snap layouts, shortcuts and God Mode to work faster every day.">
+<meta property="og:title" content="15 Windows 11 Tricks Every User Should Know | Nitesh Blog">
+<meta property="og:description" content="Hidden Windows features and shortcuts that improve workflow.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blog.nitesh.cc/windows-11-tricks.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-body{
-font-family:Arial,sans-serif;
-background:#0f172a;
-color:#e2e8f0;
-margin:0;
-line-height:1.8;
+:root{
+  --bg:#0b1220; --bg2:#0f172a; --surface:#16213a; --surface-2:#1e293b;
+  --border:rgba(148,163,184,.18); --text:#f1f5f9; --muted:#cbd5e1; --muted-2:#94a3b8;
+  --accent:#60a5fa; --accent-2:#a78bfa; --radius:20px;
 }
-
-header{
-background:linear-gradient(135deg,#2563eb,#7c3aed);
-padding:60px 20px;
-text-align:center;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;position:relative}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.menu-btn{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:#fff;font:600 .95rem 'Poppins',sans-serif;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:rgba(96,165,250,.14);color:#fff}
+.page-header{text-align:center;padding:64px 20px 56px;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.page-header h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.2;letter-spacing:-.01em;color:#fff;max-width:860px;margin:0 auto 12px}
+.page-header p{font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.6;color:#dbeafe;max-width:720px;margin:auto}
+.container{max-width:900px;margin:auto;padding:44px 20px 24px}
+.container>p{color:var(--muted);margin-bottom:20px}
+.card{background:var(--surface-2);border:1px solid var(--border);padding:26px;border-radius:15px;margin:20px 0;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.45)}
+.card h2{color:var(--accent);font-size:1.25rem;line-height:1.4;margin-bottom:8px}
+.card p{color:var(--muted)}
+.card strong{color:#e2e8f0}
+.container>h2{color:#fff;font-size:clamp(1.4rem,3.5vw,1.7rem);line-height:1.3;margin:36px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;text-decoration:none;border-radius:12px;font-weight:600;font-size:1rem;margin-top:20px;transition:filter .2s ease}
+.btn:hover{filter:brightness(1.1)}
+footer{text-align:center;padding:32px 20px;margin-top:44px;border-top:1px solid #334155;color:var(--muted-2);font-size:.95rem}
+footer nav{margin-top:12px}
+footer nav a{color:var(--muted);text-decoration:none;margin:0 8px;display:inline-block;padding:6px 4px}
+footer nav a:hover{color:#fff}
+@media(max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0f172a;border-bottom:1px solid var(--border);padding:8px 12px 12px}
+  .nav-links li{display:block}
+  .nav-links a{display:flex;width:100%}
+  .menu-toggle:checked ~ .nav-links{display:flex}
+  .page-header{padding:52px 20px 44px}
 }
-
-.container{
-max-width:900px;
-margin:auto;
-padding:40px 20px;
+@media(max-width:640px){
+  .container{padding:36px 16px 20px}
+  .card{padding:22px 20px}
+  .btn{width:100%}
 }
-
-.card{
-background:#1e293b;
-padding:25px;
-border-radius:15px;
-margin-bottom:20px;
-}
-
-h1,h2{
-color:white;
-}
-
-.tip{
-color:#60a5fa;
-font-size:1.2rem;
-font-weight:bold;
-}
-
-.btn{
-display:inline-block;
-padding:12px 20px;
-background:#2563eb;
-color:white;
-text-decoration:none;
-border-radius:10px;
-margin-top:20px;
-}
-
-footer{
-text-align:center;
-padding:30px;
-margin-top:40px;
-border-top:1px solid #334155;
+@media(max-width:380px){
+  .brand{font-size:1.05rem}
+  .card{padding:20px 16px}
 }
 </style>
 </head>
-
 <body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Nitesh <span>Blog</span></a>
+    <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu">
+    <label class="menu-btn" for="menu-toggle" aria-hidden="true">&#9776; Menu</label>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="10-free-ai-tools.html">AI Tools</a></li>
+      <li><a href="useful-websites.html">Useful Websites</a></li>
+      <li><a href="windows-11-tricks.html" aria-current="page">Windows 11</a></li>
+      <li><a href="xlookup-guide.html">XLOOKUP Guide</a></li>
+    </ul>
+  </div>
+</header>
 
-<header>
-<h1>15 Windows 11 Tricks Every User Should Know</h1>
-<p>Boost Productivity and Work Faster Every Day</p>
+<main>
+<header class="page-header">
+  <h1>15 Windows 11 Tricks Every User Should Know</h1>
+  <p>Boost Productivity and Work Faster Every Day</p>
 </header>
 
 <div class="container">
+<p>Windows 11 includes many hidden features that can help you work faster, stay organized, and improve productivity. Here are 15 useful tricks every Windows user should know.</p>
 
-<p>
-Windows 11 includes many hidden features that can help you work faster,
-stay organized, and improve productivity. Here are 15 useful tricks every
-Windows user should know.
-</p>
-
-<div class="card">
-<div class="tip">1. Open Clipboard History</div>
+<section class="card">
+<h2>1. Open Clipboard History</h2>
 <p>Press <strong>Windows + V</strong> to view everything you've copied recently.</p>
-</div>
+</section>
 
-<div class="card">
-<div class="tip">2. Use Virtual Desktops</div>
+<section class="card">
+<h2>2. Use Virtual Desktops</h2>
 <p>Press <strong>Windows + Tab</strong> to create separate desktops for work and personal tasks.</p>
-</div>
+</section>
 
-<div class="card">
-<div class="tip">3. Quick Screenshot Tool</div>
+<section class="card">
+<h2>3. Quick Screenshot Tool</h2>
 <p>Press <strong>Windows + Shift + S</strong> to instantly capture part of your screen.</p>
-</div>
+</section>
 
-<div class="card">
-<div class="tip">4. Snap Layouts</div>
+<section class="card">
+<h2>4. Snap Layouts</h2>
 <p>Hover over the maximize button to arrange apps neatly on your screen.</p>
-</div>
+</section>
 
-<div class="card">
-<div class="tip">5. Focus Sessions</div>
+<section class="card">
+<h2>5. Focus Sessions</h2>
 <p>Use the Clock app's Focus Sessions feature to reduce distractions.</p>
-</div>
+</section>
 
-<div class="card">
-<div class="tip">6. Emoji Panel</div>
+<section class="card">
+<h2>6. Emoji Panel</h2>
 <p>Press <strong>Windows + .</strong> to open emojis, GIFs, and symbols.</p>
-</div>
+</section>
 
-<div class="card">
-<div class="tip">7. Voice Typing</div>
+<section class="card">
+<h2>7. Voice Typing</h2>
 <p>Press <strong>Windows + H</strong> and dictate text instead of typing.</p>
-</div>
+</section>
 
-<div class="card">
-<div class="tip">8. Hidden Start Menu</div>
+<section class="card">
+<h2>8. Hidden Start Menu</h2>
 <p>Right-click the Start button or press <strong>Windows + X</strong> for advanced tools.</p>
-</div>
+</section>
 
-<div class="card">
-<div class="tip">9. Quickly Lock Your PC</div>
+<section class="card">
+<h2>9. Quickly Lock Your PC</h2>
 <p>Press <strong>Windows + L</strong> when stepping away from your computer.</p>
-</div>
+</section>
 
-<div class="card">
-<div class="tip">10. Open Task Manager Fast</div>
+<section class="card">
+<h2>10. Open Task Manager Fast</h2>
 <p>Press <strong>Ctrl + Shift + Esc</strong> directly.</p>
-</div>
+</section>
 
-<div class="card">
-<div class="tip">11. Night Light Mode</div>
+<section class="card">
+<h2>11. Night Light Mode</h2>
 <p>Reduce eye strain by enabling Night Light in Display Settings.</p>
-</div>
+</section>
 
-<div class="card">
-<div class="tip">12. Storage Sense</div>
+<section class="card">
+<h2>12. Storage Sense</h2>
 <p>Automatically clean temporary files and free up storage space.</p>
-</div>
+</section>
 
-<div class="card">
-<div class="tip">13. Pin Important Folders</div>
+<section class="card">
+<h2>13. Pin Important Folders</h2>
 <p>Pin frequently used folders to Quick Access in File Explorer.</p>
-</div>
+</section>
 
-<div class="card">
-<div class="tip">14. Rename Multiple Files</div>
+<section class="card">
+<h2>14. Rename Multiple Files</h2>
 <p>Select multiple files and press F2 to rename them in bulk.</p>
-</div>
+</section>
 
-<div class="card">
-<div class="tip">15. God Mode</div>
+<section class="card">
+<h2>15. God Mode</h2>
 <p>Create a folder named:<br>
 <strong>GodMode.{ED7BA470-8E54-465E-825C-99712043E01C}</strong><br>
-to access hundreds of Windows settings in one place.
-</p>
-</div>
+to access hundreds of Windows settings in one place.</p>
+</section>
 
 <h2>Final Thoughts</h2>
+<p>These simple Windows 11 tricks can save time every day and help you become more productive. Start using them today and make the most of your PC.</p>
 
-<p>
-These simple Windows 11 tricks can save time every day and help you become more productive.
-Start using them today and make the most of your PC.
-</p>
-
-<a href="index.html" class="btn">← Back to Home</a>
-
+<a href="index.html" class="btn">&larr; Back to Home</a>
 </div>
+</main>
 
 <footer>
-© 2026 Nitesh Blog | Technology Made Simple & Useful
+  <p>&copy; 2026 Nitesh Blog | Technology Made Simple &amp; Useful</p>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="10-free-ai-tools.html">AI Tools</a>
+    <a href="useful-websites.html">Useful Websites</a>
+    <a href="windows-11-tricks.html">Windows 11</a>
+    <a href="xlookup-guide.html">XLOOKUP Guide</a>
+  </nav>
 </footer>
-
 </body>
 </html>

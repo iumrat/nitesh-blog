@@ -3,282 +3,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nitesh Blog | Tech Tips & AI Tools</title>
-
+<title>Nitesh Blog | Tech Tips &amp; AI Tools</title>
+<meta name="description" content="Nitesh Blog shares practical tech tricks, free AI tools, Excel tutorials, Windows 11 tips and productivity hacks — technology made simple and useful.">
+<meta property="og:title" content="Nitesh Blog | Tech Tips &amp; AI Tools">
+<meta property="og:description" content="Tech tricks, AI tools, Excel tips and productivity hacks — technology made simple and useful.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blog.nitesh.cc/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
+:root{
+  --bg:#0b1220; --bg2:#0f172a; --surface:#16213a; --surface-2:#1e293b;
+  --border:rgba(148,163,184,.18); --text:#f1f5f9; --muted:#cbd5e1; --muted-2:#94a3b8;
+  --accent:#60a5fa; --accent-2:#a78bfa; --radius:20px;
 }
-
-body{
-background:#0f172a;
-color:#fff;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.75;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+/* --- Navigation --- */
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;position:relative}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.menu-btn{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:#fff;font:600 .95rem 'Poppins',sans-serif;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:rgba(96,165,250,.14);color:#fff}
+/* --- Hero --- */
+.hero{min-height:52vh;display:flex;justify-content:center;align-items:center;text-align:center;padding:72px 20px 88px;background:linear-gradient(135deg,#0b1220 0%,#1e293b 55%,#1d4ed8 100%)}
+.hero-content{max-width:820px}
+.hero-eyebrow{display:inline-block;margin-bottom:16px;padding:8px 16px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.08);font-size:.85rem;font-weight:600;letter-spacing:.04em;color:#dbeafe}
+.hero-content h1{font-size:clamp(2.6rem,8vw,4.5rem);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin-bottom:16px}
+.hero-content p{font-size:clamp(1.05rem,2.6vw,1.25rem);line-height:1.6;color:#dbeafe}
+.container{max-width:1200px;margin:auto;padding:0 20px 60px}
+.profile{background:rgba(255,255,255,.05);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);padding:32px 28px;border-radius:25px;margin-top:-48px;margin-bottom:40px;text-align:center}
+.profile h2{font-size:clamp(1.4rem,3.5vw,1.8rem);line-height:1.3;margin-bottom:10px}
+.profile p{color:var(--muted);max-width:720px;margin:auto}
+.section-title{font-size:clamp(1.5rem,4vw,2rem);line-height:1.3;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;align-items:flex-start;background:rgba(255,255,255,.05);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:26px;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-6px);border-color:rgba(96,165,250,.45)}
+.card h3{font-size:1.2rem;line-height:1.4;margin-bottom:10px}
+.card p{color:var(--muted);line-height:1.7;margin-bottom:18px}
+.card .btn{margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:12px;text-decoration:none;color:#fff;font-weight:600;font-size:1rem;background:linear-gradient(135deg,#3b82f6,#8b5cf6);border:0;cursor:pointer;transition:filter .2s ease,transform .2s ease}
+.btn:hover{filter:brightness(1.1)}
+.featured{background:linear-gradient(135deg,#2563eb,#7c3aed);padding:40px;border-radius:25px;margin-bottom:48px}
+.featured h2{font-size:clamp(1.25rem,3.5vw,1.6rem);line-height:1.3;margin-bottom:14px}
+.featured h3{font-size:clamp(1.3rem,3.5vw,1.7rem);line-height:1.3;margin-bottom:12px}
+.featured p{margin-bottom:22px;color:#e0e7ff;max-width:640px}
+.featured .btn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35)}
+footer{margin-top:60px;padding:32px 20px;text-align:center;border-top:1px solid rgba(255,255,255,.1);color:var(--muted-2);font-size:.95rem}
+footer nav{margin-top:12px}
+footer nav a{color:var(--muted);text-decoration:none;margin:0 8px;display:inline-block;padding:6px 4px}
+footer nav a:hover{color:#fff}
+@media(max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0f172a;border-bottom:1px solid var(--border);padding:8px 12px 12px}
+  .nav-links li{display:block}
+  .nav-links a{display:flex;width:100%}
+  .menu-toggle:checked ~ .nav-links{display:flex}
+  .hero{min-height:44vh;padding:56px 20px 72px}
+  .featured{padding:30px 24px}
 }
-
-.hero{
-height:70vh;
-display:flex;
-justify-content:center;
-align-items:center;
-text-align:center;
-padding:20px;
-background:
-linear-gradient(
-135deg,
-#0f172a,
-#1e293b,
-#2563eb
-);
+@media(max-width:640px){
+  .grid{grid-template-columns:1fr}
+  .container{padding:0 16px 48px}
+  .profile{padding:26px 20px}
+  .card{padding:22px 20px}
+  .btn{width:100%}
+  .featured .btn{width:auto}
 }
-
-.hero-content h1{
-font-size:5rem;
-font-weight:800;
-margin-bottom:15px;
+@media(max-width:380px){
+  .hero{padding:48px 16px 64px}
+  .hero-content h1{font-size:2.3rem}
+  .brand{font-size:1.05rem}
+  .featured{padding:24px 18px}
 }
-
-.hero-content p{
-font-size:1.2rem;
-opacity:.9;
-}
-
-.container{
-max-width:1200px;
-margin:auto;
-padding:50px 20px;
-}
-
-.profile{
-background:rgba(255,255,255,.05);
-backdrop-filter:blur(20px);
-border:1px solid rgba(255,255,255,.1);
-padding:30px;
-border-radius:25px;
-margin-top:-80px;
-margin-bottom:40px;
-text-align:center;
-}
-
-.profile h2{
-margin-bottom:10px;
-}
-
-.profile p{
-color:#cbd5e1;
-}
-
-.section-title{
-font-size:2rem;
-margin-bottom:25px;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-gap:25px;
-}
-
-.card{
-background:rgba(255,255,255,.05);
-backdrop-filter:blur(20px);
-border:1px solid rgba(255,255,255,.08);
-border-radius:20px;
-padding:25px;
-transition:.3s;
-}
-
-.card:hover{
-transform:translateY(-8px);
-}
-
-.card h3{
-margin-bottom:12px;
-}
-
-.card p{
-color:#cbd5e1;
-line-height:1.7;
-margin-bottom:15px;
-}
-
-.btn{
-display:inline-block;
-padding:12px 22px;
-border-radius:12px;
-text-decoration:none;
-color:white;
-font-weight:600;
-background:linear-gradient(
-135deg,
-#3b82f6,
-#8b5cf6
-);
-}
-
-.featured{
-background:linear-gradient(
-135deg,
-#2563eb,
-#7c3aed
-);
-padding:40px;
-border-radius:25px;
-margin-bottom:50px;
-}
-
-.featured h2{
-font-size:2rem;
-margin-bottom:15px;
-}
-
-.featured p{
-margin-bottom:20px;
-}
-
-footer{
-margin-top:60px;
-padding:30px;
-text-align:center;
-border-top:1px solid rgba(255,255,255,.1);
-color:#94a3b8;
-}
-
-@media(max-width:768px){
-
-.hero-content h1{
-font-size:3rem;
-}
-
-.hero{
-height:55vh;
-}
-
-}
-
 </style>
 </head>
-
 <body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Nitesh <span>Blog</span></a>
+    <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu">
+    <label class="menu-btn" for="menu-toggle" aria-hidden="true">&#9776; Menu</label>
+    <ul class="nav-links">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="10-free-ai-tools.html">AI Tools</a></li>
+      <li><a href="useful-websites.html">Useful Websites</a></li>
+      <li><a href="windows-11-tricks.html">Windows 11</a></li>
+      <li><a href="xlookup-guide.html">XLOOKUP Guide</a></li>
+    </ul>
+  </div>
+</header>
 
+<main>
 <section class="hero">
-
-<div class="hero-content">
-
-<h1>Nitesh Blog</h1>
-
-<p>
-Tech Tricks • AI Tools • Excel Tips • Productivity Hacks
-</p>
-
-</div>
-
+  <div class="hero-content">
+    <p class="hero-eyebrow">Tech Tricks &bull; AI Tools &bull; Excel Tips &bull; Productivity Hacks</p>
+    <h1>Nitesh Blog</h1>
+    <p>Practical tech guides, free AI tools and productivity hacks — technology made simple and useful.</p>
+  </div>
 </section>
 
 <div class="container">
+  <section class="profile" aria-labelledby="welcome-heading">
+    <h2 id="welcome-heading">Welcome to Nitesh Blog</h2>
+    <p>Welcome to Nitesh Blog. I share practical tech tricks, AI tools, Excel tutorials, productivity hacks, useful websites, Windows tips and real-world guides.</p>
+  </section>
 
-<div class="profile">
+  <section class="featured" aria-labelledby="featured-heading">
+    <h2 id="featured-heading">Featured Article</h2>
+    <h3>How to Use XLOOKUP in Excel Like a Pro</h3>
+    <p>Learn XLOOKUP with practical business examples and discover why it is better than VLOOKUP.</p>
+    <a href="xlookup-guide.html" class="btn">Read Full Guide</a>
+  </section>
 
-<h2>👋 Welcome</h2>
-
-<p>
-Welcome to Nitesh Blog. I share practical tech tricks,
-AI tools, Excel tutorials, productivity hacks,
-useful websites, Windows tips and real-world guides.
-</p>
-
+  <h2 class="section-title">Latest Articles</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>How to Use XLOOKUP in Excel</h3>
+      <p>Master XLOOKUP with real-world inventory and reporting examples.</p>
+      <a href="xlookup-guide.html" class="btn">Read Article</a>
+    </article>
+    <article class="card">
+      <h3>10 Free AI Tools That Save Hours Every Week</h3>
+      <p>Discover powerful AI tools that can boost productivity and save time.</p>
+      <a href="10-free-ai-tools.html" class="btn">Read Article</a>
+    </article>
+    <article class="card">
+      <h3>Useful Websites You Didn't Know Exist</h3>
+      <p>Hidden websites that help with PDFs, image editing and productivity.</p>
+      <a href="useful-websites.html" class="btn">Read Article</a>
+    </article>
+    <article class="card">
+      <h3>Windows 11 Tricks Every User Should Know</h3>
+      <p>Hidden Windows features and shortcuts that improve workflow.</p>
+      <a href="windows-11-tricks.html" class="btn">Read Article</a>
+    </article>
+  </div>
 </div>
-
-<div class="featured">
-
-<h2>🚀 Featured Article</h2>
-
-<h3>How to Use XLOOKUP in Excel Like a Pro</h3>
-
-<p>
-Learn XLOOKUP with practical business examples and discover why it is better than VLOOKUP.
-</p>
-
-<a href="xlookup-guide.html" class="btn">
-Read Full Guide
-</a>
-
-</div>
-
-<h2 class="section-title">Latest Articles</h2>
-
-<div class="grid">
-
-<div class="card">
-
-<h3>How to Use XLOOKUP in Excel</h3>
-
-<p>
-Master XLOOKUP with real-world inventory and reporting examples.
-</p>
-
-<a href="xlookup-guide.html" class="btn">
-Read Article
-</a>
-
-</div>
-
-<div class="card">
-
-<h3>10 Free AI Tools That Save Hours Every Week</h3>
-
-<p>
-Discover powerful AI tools that can boost productivity and save time.
-</p>
-
-<a href="10-free-ai-tools.html" class="btn">
-Read Article
-</a>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<h3>Useful Websites You Didn't Know Exist</h3>
-
-<p>
-Hidden websites that help with PDFs, image editing and productivity.
-</p>
-
-<a href="useful-websites.html" class="btn">
-Read Article
-</a>
-
-</div>
-
-<div class="card">
-
-<h3>Windows 11 Tricks Every User Should Know</h3>
-
-<p>
-Hidden Windows features and shortcuts that improve workflow.
-</p>
-
-<a href="windows-11-tricks.html" class="btn">
-Read Article
-</a>
-
-</div>
+</main>
 
 <footer>
-
-© 2026 Nitesh Blog • Technology Made Simple & Useful
-
+  <p>&copy; 2026 Nitesh Blog &bull; Technology Made Simple &amp; Useful</p>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="10-free-ai-tools.html">AI Tools</a>
+    <a href="useful-websites.html">Useful Websites</a>
+    <a href="windows-11-tricks.html">Windows 11</a>
+    <a href="xlookup-guide.html">XLOOKUP Guide</a>
+  </nav>
 </footer>
-
-</div>
-
 </body>
 </html>
