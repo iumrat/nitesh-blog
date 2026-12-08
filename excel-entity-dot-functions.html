@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel's 11 New Functions: ENTITY and Dot Functions Explained Simply | Nitesh Blog</title>
+<meta name="description" content="Microsoft announced 11 new Excel functions on 1 December 2026, including ENTITY and nine dot functions, plus new Copilot capabilities. Here is what they do and how to use them.">
+<meta property="og:title" content="Excel's 11 New Functions: ENTITY and Dot Functions Explained Simply | Nitesh Blog">
+<meta property="og:description" content="Microsoft announced 11 new Excel functions on 1 December 2026, including ENTITY and nine dot functions, plus new Copilot capabilities. Here is what they do and how to use them.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blog.nitesh.cc/excel-entity-dot-functions.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0f172a; --surface:#16213a; --surface-2:#1e293b;
+  --border:rgba(148,163,184,.18); --text:#f1f5f9; --muted:#cbd5e1; --muted-2:#94a3b8;
+  --accent:#60a5fa; --accent-2:#a78bfa; --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;position:relative}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.menu-btn{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:#fff;font:600 .95rem 'Poppins',sans-serif;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:rgba(96,165,250,.14);color:#fff}
+.page-header{text-align:center;padding:64px 20px 56px;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.page-header h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.2;letter-spacing:-.01em;color:#fff;max-width:860px;margin:0 auto 12px}
+.page-header p{font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.6;color:#dbeafe;max-width:720px;margin:auto}
+.container{max-width:900px;margin:auto;padding:44px 20px 24px}
+.container>p{color:var(--muted);margin-bottom:20px}
+.card{background:var(--surface-2);border:1px solid var(--border);padding:26px;border-radius:15px;margin:20px 0;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.45)}
+.card h2{color:var(--accent);font-size:1.25rem;line-height:1.4;margin-bottom:8px}
+.card p{color:var(--muted)}
+.card strong{color:#e2e8f0}
+.container>h2{color:#fff;font-size:clamp(1.4rem,3.5vw,1.7rem);line-height:1.3;margin:36px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;text-decoration:none;border-radius:12px;font-weight:600;font-size:1rem;margin-top:20px;transition:filter .2s ease}
+.btn:hover{filter:brightness(1.1)}
+footer{text-align:center;padding:32px 20px;margin-top:44px;border-top:1px solid #334155;color:var(--muted-2);font-size:.95rem}
+footer nav{margin-top:12px}
+footer nav a{color:var(--muted);text-decoration:none;margin:0 8px;display:inline-block;padding:6px 4px}
+footer nav a:hover{color:#fff}
+@media(max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0f172a;border-bottom:1px solid var(--border);padding:8px 12px 12px}
+  .nav-links li{display:block}
+  .nav-links a{display:flex;width:100%}
+  .menu-toggle:checked ~ .nav-links{display:flex}
+  .page-header{padding:52px 20px 44px}
+}
+@media(max-width:640px){
+  .container{padding:36px 16px 20px}
+  .card{padding:22px 20px}
+  .btn{width:100%}
+}
+@media(max-width:380px){
+  .brand{font-size:1.05rem}
+  .card{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Nitesh <span>Blog</span></a>
+    <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu">
+    <label class="menu-btn" for="menu-toggle" aria-hidden="true">&#9776; Menu</label>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="10-free-ai-tools.html">AI Tools</a></li>
+      <li><a href="useful-websites.html">Useful Websites</a></li>
+      <li><a href="windows-11-tricks.html">Windows 11</a></li>
+      <li><a href="xlookup-guide.html">XLOOKUP Guide</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<header class="page-header">
+  <h1>Excel's 11 New Functions: ENTITY and Dot Functions Explained Simply</h1>
+  <p>One Cell Can Now Hold a Whole Record — Plus New Copilot Powers for Your Spreadsheets</p>
+</header>
+
+<div class="container">
+<p>Microsoft unveiled 11 new Excel functions on 1 December 2026 at the Microsoft Excel World Championship, along with a wave of new Copilot capabilities. The headline is the ENTITY function and nine dot functions, which let a single cell hold a whole record — a product, a vendor, a project — instead of spreading it across columns. Here is what they do, in plain language.</p>
+
+<section class="card">
+<h2>1. What Is the ENTITY Function?</h2>
+<p>Until now, a thing in Excel — a product, a customer, a recipe — was spread across columns and lookup tables. The ENTITY function turns a thing into a single value that carries all its fields with it. For example, a coffee in a catalogue can be one cell that also carries its supplier, the supplier's region, altitude and certification. Formulas can then read a field directly, such as <strong>=A2.Currency</strong> to get the currency field of the entity in cell A2.</p>
+</section>
+<section class="card">
+<h2>2. The Nine Dot Functions</h2>
+<p>Dot functions are the tools that work on entities. Type a dot after an entity value and Excel shows what you can do with it: <strong>.SetFields()</strong> adds or changes fields, <strong>.RemoveFields()</strong> removes them, <strong>.GetFields()</strong> and <strong>.GetFieldValues()</strong> read them, <strong>.GetFieldNames()</strong> lists the field names, <strong>.HasField()</strong> checks whether a field exists, <strong>.SetIcon()</strong> changes the icon, <strong>.SetEntityText()</strong> changes the displayed text, and <strong>.SetNumberFormat()</strong> controls how numbers display. Microsoft also added <strong>FORMATNUMBER</strong>, bringing the total to 11 new functions.</p>
+</section>
+<section class="card">
+<h2>3. A Practical Example: A Vendor Record</h2>
+<p>Imagine tracking vendors in a purchase sheet. Today you might have columns for vendor name, payment terms, currency and approver, plus VLOOKUPs to bring them together. With ENTITY, the vendor name cell itself carries payment terms, currency and approver as fields. A formula like <strong>=A2.PaymentTerms</strong> reads the value directly — no helper columns, no lookups, and nothing breaks when a row moves.</p>
+</section>
+<section class="card">
+<h2>4. How to Try the New Functions</h2>
+<p>The functions are rolling out to <strong>Microsoft 365 Insiders in the Beta Channel</strong> on Windows, Mac and Excel for the web. They are in preview, so test them in copies of your workbooks first and keep them away from files that colleagues on regular builds must edit. Join the Microsoft 365 Insider program on the Beta Channel if you want early access.</p>
+</section>
+<section class="card">
+<h2>5. Copilot in Excel Gets Smarter Too</h2>
+<p>The same announcement brings new Copilot powers. Copilot can now answer questions grounded in your organisation's governed Power BI data through Fabric IQ, and build a live PivotTable to back up the answer. A <strong>clean data</strong> feature spots inconsistencies such as mixed currencies or uneven rounding and suggests fixes, while <strong>get data</strong> builds a Power Query from a plain-language description. You can also ask Copilot about <strong>change history</strong> — what changed, when, and by whom — in a shared workbook.</p>
+</section>
+<section class="card">
+<h2>6. Skills, Recording and Interactive Reports</h2>
+<p>Copilot is also gaining pre-built skills for accounting, finance and capital markets work, such as reconciliations and three-statement models, plus a skill recorder and skill builder so you can save a workflow and reuse it. An interactive canvas can turn results into a report with charts, filters and sliders. Microsoft has not given a general availability date for every Copilot feature, so expect them to arrive in waves.</p>
+</section>
+
+<h2>Final Thoughts</h2>
+<p>ENTITY and dot functions change how Excel models are built: one cell, one thing, all its details attached. If you build inventory, purchase or project sheets, try them in the Insider Beta Channel — and start with a copy of a real workbook so you can see the difference on your own data.</p>
+
+<a href="index.html" class="btn">&larr; Back to Home</a>
+</div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Nitesh Blog | Technology Made Simple &amp; Useful</p>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="10-free-ai-tools.html">AI Tools</a>
+    <a href="useful-websites.html">Useful Websites</a>
+    <a href="windows-11-tricks.html">Windows 11</a>
+    <a href="xlookup-guide.html">XLOOKUP Guide</a>
+  </nav>
+</footer>
+</body>
+</html>

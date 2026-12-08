@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gemini 4 Neon Arrives in Google Search: How to Use the New AI Mode Model Picker | Nitesh Blog</title>
+<meta name="description" content="Google is rolling out Gemini 4 Neon in Search AI Mode for Google AI Pro and Ultra subscribers. Learn what Neon does, how to pick it, and when to use each model.">
+<meta property="og:title" content="Gemini 4 Neon Arrives in Google Search: How to Use the New AI Mode Model Picker | Nitesh Blog">
+<meta property="og:description" content="Google is rolling out Gemini 4 Neon in Search AI Mode for Google AI Pro and Ultra subscribers. Learn what Neon does, how to pick it, and when to use each model.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blog.nitesh.cc/gemini-4-neon-google-search-ai-mode.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0f172a; --surface:#16213a; --surface-2:#1e293b;
+  --border:rgba(148,163,184,.18); --text:#f1f5f9; --muted:#cbd5e1; --muted-2:#94a3b8;
+  --accent:#60a5fa; --accent-2:#a78bfa; --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;position:relative}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.menu-btn{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:#fff;font:600 .95rem 'Poppins',sans-serif;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:rgba(96,165,250,.14);color:#fff}
+.page-header{text-align:center;padding:64px 20px 56px;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.page-header h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.2;letter-spacing:-.01em;color:#fff;max-width:860px;margin:0 auto 12px}
+.page-header p{font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.6;color:#dbeafe;max-width:720px;margin:auto}
+.container{max-width:900px;margin:auto;padding:44px 20px 24px}
+.container>p{color:var(--muted);margin-bottom:20px}
+.card{background:var(--surface-2);border:1px solid var(--border);padding:26px;border-radius:15px;margin:20px 0;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.45)}
+.card h2{color:var(--accent);font-size:1.25rem;line-height:1.4;margin-bottom:8px}
+.card p{color:var(--muted)}
+.card strong{color:#e2e8f0}
+.container>h2{color:#fff;font-size:clamp(1.4rem,3.5vw,1.7rem);line-height:1.3;margin:36px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;text-decoration:none;border-radius:12px;font-weight:600;font-size:1rem;margin-top:20px;transition:filter .2s ease}
+.btn:hover{filter:brightness(1.1)}
+footer{text-align:center;padding:32px 20px;margin-top:44px;border-top:1px solid #334155;color:var(--muted-2);font-size:.95rem}
+footer nav{margin-top:12px}
+footer nav a{color:var(--muted);text-decoration:none;margin:0 8px;display:inline-block;padding:6px 4px}
+footer nav a:hover{color:#fff}
+@media(max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0f172a;border-bottom:1px solid var(--border);padding:8px 12px 12px}
+  .nav-links li{display:block}
+  .nav-links a{display:flex;width:100%}
+  .menu-toggle:checked ~ .nav-links{display:flex}
+  .page-header{padding:52px 20px 44px}
+}
+@media(max-width:640px){
+  .container{padding:36px 16px 20px}
+  .card{padding:22px 20px}
+  .btn{width:100%}
+}
+@media(max-width:380px){
+  .brand{font-size:1.05rem}
+  .card{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Nitesh <span>Blog</span></a>
+    <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu">
+    <label class="menu-btn" for="menu-toggle" aria-hidden="true">&#9776; Menu</label>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="10-free-ai-tools.html">AI Tools</a></li>
+      <li><a href="useful-websites.html">Useful Websites</a></li>
+      <li><a href="windows-11-tricks.html">Windows 11</a></li>
+      <li><a href="xlookup-guide.html">XLOOKUP Guide</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<header class="page-header">
+  <h1>Gemini 4 Neon Arrives in Google Search: How to Use the New AI Mode Model Picker</h1>
+  <p>Google Now Lets Paying Users Pick a Smarter Model Right Inside Search</p>
+</header>
+
+<div class="container">
+<p>Google has started rolling out Gemini 4 Neon inside Google Search's AI Mode for Google AI Pro and Ultra subscribers. Search now shows a model picker with three Gemini 4 models, so you can choose how much thinking power a question gets. Here is what changed, who gets it, and how to use it well.</p>
+
+<section class="card">
+<h2>1. What Is Gemini 4 Neon?</h2>
+<p>Gemini 4 Neon is Google's mid-sized frontier model, first launched on 18 November 2026. Google describes it as balancing depth and efficiency: stronger reasoning than the everyday model, but faster than the top model. It can read spreadsheets, PDFs, charts, audio and video together, and Google says it has a 1 million-token context window, so it can work through long documents and multi-step questions.</p>
+</section>
+<section class="card">
+<h2>2. The New Three-Model Picker in AI Mode</h2>
+<p>Open Google Search, enter AI Mode, and tap the model menu to see three choices: <strong>4 Hydrogen — Everyday help</strong>, the fast default for routine questions; <strong>4 Neon — Deeper analysis</strong>, the new option for tougher, multi-step questions; and <strong>4 Carbon — Most complex work</strong>, the strongest model for long, heavy projects. Neon sits between Hydrogen and Carbon, and you pick it manually — Hydrogen stays the default.</p>
+</section>
+<section class="card">
+<h2>3. Who Can Use Neon in Search?</h2>
+<p>Neon in AI Mode is rolling out globally for <strong>Google AI Pro and Ultra subscribers</strong> only. Free users keep Hydrogen as their AI Mode model. You also need to be signed in to a personal Google account you manage yourself. If you do not see the model menu yet, the rollout is still reaching your account — check again in a few days.</p>
+</section>
+<section class="card">
+<h2>4. When to Pick Neon Instead of Hydrogen</h2>
+<p>Use Neon when a question needs real thinking, not just a quick fact. Good examples: comparing several products or suppliers side by side, planning a multi-day trip with a budget, working through a long report or research paper, or breaking a complex problem into steps. For simple questions — the weather, a meaning, a quick fact — Hydrogen is faster and good enough.</p>
+</section>
+<section class="card">
+<h2>5. How to Get the Best Answers From Neon</h2>
+<p>Give Neon the full picture in one prompt: your goal, the constraints, and what a good answer looks like. Upload the file you are asking about — a PDF, spreadsheet or image — instead of describing it. Ask follow-up questions in the same conversation so Neon keeps the context, and always check the fresh web links it cites before acting on an important answer.</p>
+</section>
+<section class="card">
+<h2>6. What This Means for Everyday Search</h2>
+<p>This rollout makes paid model choice a normal part of Search. Free users are unaffected, but paying subscribers now get a real decision to make with every hard question. The practical habit is simple: Hydrogen for quick questions, Neon for research and planning, Carbon for the hardest work.</p>
+</section>
+
+<h2>Final Thoughts</h2>
+<p>Gemini 4 Neon in AI Mode is a small change with a useful payoff: harder questions now get a stronger model without leaving Google Search. If you have a Pro or Ultra subscription, try Neon on your next multi-step research question and compare the answer with Hydrogen — the difference is easiest to see on complex tasks.</p>
+
+<a href="index.html" class="btn">&larr; Back to Home</a>
+</div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Nitesh Blog | Technology Made Simple &amp; Useful</p>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="10-free-ai-tools.html">AI Tools</a>
+    <a href="useful-websites.html">Useful Websites</a>
+    <a href="windows-11-tricks.html">Windows 11</a>
+    <a href="xlookup-guide.html">XLOOKUP Guide</a>
+  </nav>
+</footer>
+</body>
+</html>
