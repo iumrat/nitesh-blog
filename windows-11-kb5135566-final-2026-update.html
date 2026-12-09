@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windows 11's Last Update of 2026 Is Here: KB5135566 Fixes 1,329 Flaws | Nitesh Blog</title>
+<meta name="description" content="Microsoft released Windows 11 KB5135566 on 8 December 2026, the last scheduled update of the year. It fixes 1,329 flaws and brings the redesigned Windows Search to more PCs.">
+<meta property="og:title" content="Windows 11's Last Update of 2026 Is Here: KB5135566 Fixes 1,329 Flaws | Nitesh Blog">
+<meta property="og:description" content="Microsoft released Windows 11 KB5135566 on 8 December 2026, the last scheduled update of the year. It fixes 1,329 flaws and brings the redesigned Windows Search to more PCs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blog.nitesh.cc/windows-11-kb5135566-final-2026-update.html">
+<meta property="og:image" content="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=1200&amp;q=80&amp;auto=format&amp;fit=crop">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0f172a; --surface:#16213a; --surface-2:#1e293b;
+  --border:rgba(148,163,184,.18); --text:#f1f5f9; --muted:#cbd5e1; --muted-2:#94a3b8;
+  --accent:#60a5fa; --accent-2:#a78bfa; --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;position:relative}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.menu-btn{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:#fff;font:600 .95rem 'Poppins',sans-serif;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:rgba(96,165,250,.14);color:#fff}
+.page-header{text-align:center;padding:64px 20px 56px;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.page-header h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.2;letter-spacing:-.01em;color:#fff;max-width:860px;margin:0 auto 12px}
+.page-header p{font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.6;color:#dbeafe;max-width:720px;margin:auto}
+.container{max-width:900px;margin:auto;padding:44px 20px 24px}
+.container>p{color:var(--muted);margin-bottom:20px}
+.card{background:var(--surface-2);border:1px solid var(--border);padding:26px;border-radius:15px;margin:20px 0;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.45)}
+.card h2{color:var(--accent);font-size:1.25rem;line-height:1.4;margin-bottom:8px}
+.card p{color:var(--muted)}
+.card strong{color:#e2e8f0}
+.post-img{width:100%;height:auto;border-radius:15px;border:1px solid var(--border);margin:20px 0 8px;display:block}
+.img-caption{color:var(--muted-2);font-size:.9rem;text-align:center;margin-bottom:8px}
+.steps ol{color:var(--muted);margin:4px 0 8px 22px}
+.steps ol li{margin-bottom:10px}
+.steps ol li strong{color:#e2e8f0}
+.download-box{text-align:center}
+.container>h2{color:#fff;font-size:clamp(1.4rem,3.5vw,1.7rem);line-height:1.3;margin:36px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;text-decoration:none;border-radius:12px;font-weight:600;font-size:1rem;margin-top:20px;transition:filter .2s ease}
+.btn:hover{filter:brightness(1.1)}
+footer{text-align:center;padding:32px 20px;margin-top:44px;border-top:1px solid #334155;color:var(--muted-2);font-size:.95rem}
+footer nav{margin-top:12px}
+footer nav a{color:var(--muted);text-decoration:none;margin:0 8px;display:inline-block;padding:6px 4px}
+footer nav a:hover{color:#fff}
+@media(max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0f172a;border-bottom:1px solid var(--border);padding:8px 12px 12px}
+  .nav-links li{display:block}
+  .nav-links a{display:flex;width:100%}
+  .menu-toggle:checked ~ .nav-links{display:flex}
+  .page-header{padding:52px 20px 44px}
+}
+@media(max-width:640px){
+  .container{padding:36px 16px 20px}
+  .card{padding:22px 20px}
+  .btn{width:100%}
+}
+@media(max-width:380px){
+  .brand{font-size:1.05rem}
+  .card{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Nitesh <span>Blog</span></a>
+    <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu">
+    <label class="menu-btn" for="menu-toggle" aria-hidden="true">&#9776; Menu</label>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="10-free-ai-tools.html">AI Tools</a></li>
+      <li><a href="useful-websites.html">Useful Websites</a></li>
+      <li><a href="windows-11-tricks.html">Windows 11</a></li>
+      <li><a href="xlookup-guide.html">XLOOKUP Guide</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<header class="page-header">
+  <h1>Windows 11's Last Update of 2026 Is Here: KB5135566 Fixes 1,329 Flaws</h1>
+  <p>The December Patch Tuesday Update Brings the New Search, Security Fixes and Two Actively Exploited Flaws Patched</p>
+</header>
+
+<div class="container">
+<p>Microsoft released the December 2026 Patch Tuesday update for Windows 11 on 8 December 2026, and it is the last scheduled Windows 11 update of the year. KB5135566 takes version 26H2 to build 26300.10248, 25H2 to 26200.10248 and 24H2 (Enterprise and Education editions) to 26100.10248. It fixes 1,329 security flaws, including two that attackers are already exploiting, and it also delivers the new Windows Search and other features from November's preview update. Here is what it does and how to install it.</p>
+
+<figure>
+<img class="post-img" src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="A laptop on a desk ready to install the latest Windows 11 update" loading="lazy">
+<figcaption class="img-caption">KB5135566 is the last scheduled Windows 11 update of 2026 — install it before the holidays.</figcaption>
+</figure>
+
+<section class="card">
+<h2>1. What KB5135566 Is and Who Gets It</h2>
+<p>KB5135566 is the regular monthly security update for Windows 11 versions 26H2, 25H2 and 24H2. Version 26H1 gets a separate update, KB5135564, which takes it to build 28000.3779. Note that 24H2 Home and Pro stopped receiving updates in October 2026, so only the Enterprise and Education editions of 24H2 get this update. Microsoft says there will be no optional non-security preview update in late December, and normal monthly servicing resumes in January 2027 — so this is the last Windows 11 update of 2026.</p>
+</section>
+<section class="card">
+<h2>2. 1,329 Flaws Fixed, Including Two Already Being Exploited</h2>
+<p>This is the biggest Patch Tuesday of the year by count: Microsoft's December release addresses 1,329 flaws, including 811 in Windows, 220 in Office and 104 in SQL Server. Two flaws are already being exploited in the wild — a spoofing flaw in Exchange Server (CVE-2026-145693) and an elevation of privilege flaw in Azure API Management (CVE-2026-139934). A Windows Narrator flaw (CVE-2026-135312) was also publicly known before the patch shipped. That is the main reason to install this update promptly rather than putting it off.</p>
+</section>
+<section class="card">
+<h2>3. The New Windows Search Arrives With It</h2>
+<p>KB5135566 also carries the consumer features previewed in KB5132057 on 19 November. The headline is the rebuilt Windows Search: a streamlined single-list design with inline actions such as turning on dark mode or Bluetooth, adjusting brightness, or muting audio right from the results, plus richer file previews and better handling of typos. There is also an opt-in modern Run dialog under Settings &gt; System &gt; Advanced, and Windows Hello can now brighten the screen in dim rooms to recognise your face. These features roll out gradually and the new Search is available in English first, so they may appear a few days after the update installs.</p>
+</section>
+<section class="card">
+<h2>4. Two Long-Standing Bugs Are Finally Fixed</h2>
+<p>Two known issues that have been hanging around for months are fixed in this update. The first is a boot failure on devices with the PxHlpa64.sys driver version 3.1.16 or earlier — installed by Adobe Photoshop Elements 9 and older Roxio, Corel or Sonic disc-burning software — when virtualization-based security is on. The second is a SQL Server problem where linked server connections stayed open after queries finished and piled up over time. The update also fixes a Copilot key issue where the key opened Settings instead of Microsoft 365 Copilot for new users, and a printing problem with documents containing zero-sized images. One known issue remains: files synced through Autodesk Desktop Connector can become unreadable, and Microsoft says a mitigation is available for enterprise devices through Microsoft Support.</p>
+</section>
+<section class="card">
+<h2>5. What to Check Before You Install</h2>
+<p>For version 26H2, the update needs a Windows update released on or after 22 September 2026 already installed; for 24H2 and 25H2, the requirement is an update from 10 June 2025 or later — in practice, any PC that has been updating normally will qualify. December is also the first security update with five-digit build revision numbers (for example, 26300.10248), so IT administrators should check that Intune compliance policies are not capped at a revision ending in .9999, or patched devices may be flagged as out of range.</p>
+</section>
+
+<section class="card steps">
+<h2>How to Install KB5135566 — Step by Step</h2>
+<ol>
+<li><strong>Open Settings &gt; Windows Update</strong> and click <strong>Check for updates</strong>.</li><li><strong>Install KB5135566</strong> when it appears — it is a cumulative security update, so it should be offered automatically.</li><li><strong>Restart your PC</strong> when asked, and let the update finish before using the computer.</li><li><strong>Check your build:</strong> press Win + R, type <strong>winver</strong> and press Enter. You should see 26300.10248 on 26H2, 26200.10248 on 25H2, or 26100.10248 on 24H2.</li><li><strong>Try the new Search:</strong> press Win + S and look for the cleaner single-list layout with inline actions. If it is not there yet, the gradual rollout has not reached you — check again in a few days.</li><li><strong>Switch on the modern Run dialog</strong> if you use Win + R often: Settings &gt; System &gt; Advanced &gt; New Run dialog.</li>
+</ol>
+<p>If you prefer to install it manually, Microsoft lists the update in the official Microsoft Update Catalog linked below — search for KB5135566 and pick the package that matches your Windows version.</p>
+</section>
+
+<div class="card download-box">
+<h2>Get KB5135566 From the Official Microsoft Update Catalog</h2>
+<p>Download the update package manually from Microsoft's official Update Catalog, or install it the easy way through Settings &gt; Windows Update.</p>
+<a href="https://www.catalog.update.microsoft.com/Search.aspx?q=KB5135566" class="btn" target="_blank" rel="noopener">Download from the official site &rarr;</a>
+</div>
+
+<h2>Final Thoughts</h2>
+<p>KB5135566 is the update to install before the year ends: two exploited flaws patched, two annoying bugs fixed, and the new Windows Search included. Install it, restart, and check your build number with winver — then enjoy the fact that the next Windows update is not due until January 2027.</p>
+
+<a href="index.html" class="btn">&larr; Back to Home</a>
+</div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Nitesh Blog | Technology Made Simple &amp; Useful</p>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="10-free-ai-tools.html">AI Tools</a>
+    <a href="useful-websites.html">Useful Websites</a>
+    <a href="windows-11-tricks.html">Windows 11</a>
+    <a href="xlookup-guide.html">XLOOKUP Guide</a>
+  </nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notion Custom Blocks: Build Your Own Widgets, Views and Tools With AI | Nitesh Blog</title>
+<meta name="description" content="Notion launched Custom Blocks in beta on 9 December 2026. Ask the Notion Agent or your favourite coding agent to build custom blocks, database views and full-screen pages from your Notion data.">
+<meta property="og:title" content="Notion Custom Blocks: Build Your Own Widgets, Views and Tools With AI | Nitesh Blog">
+<meta property="og:description" content="Notion launched Custom Blocks in beta on 9 December 2026. Ask the Notion Agent or your favourite coding agent to build custom blocks, database views and full-screen pages from your Notion data.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blog.nitesh.cc/notion-custom-blocks-beta.html">
+<meta property="og:image" content="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&amp;q=80&amp;auto=format&amp;fit=crop">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0f172a; --surface:#16213a; --surface-2:#1e293b;
+  --border:rgba(148,163,184,.18); --text:#f1f5f9; --muted:#cbd5e1; --muted-2:#94a3b8;
+  --accent:#60a5fa; --accent-2:#a78bfa; --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;position:relative}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.menu-btn{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:#fff;font:600 .95rem 'Poppins',sans-serif;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:rgba(96,165,250,.14);color:#fff}
+.page-header{text-align:center;padding:64px 20px 56px;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.page-header h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.2;letter-spacing:-.01em;color:#fff;max-width:860px;margin:0 auto 12px}
+.page-header p{font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.6;color:#dbeafe;max-width:720px;margin:auto}
+.container{max-width:900px;margin:auto;padding:44px 20px 24px}
+.container>p{color:var(--muted);margin-bottom:20px}
+.card{background:var(--surface-2);border:1px solid var(--border);padding:26px;border-radius:15px;margin:20px 0;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.45)}
+.card h2{color:var(--accent);font-size:1.25rem;line-height:1.4;margin-bottom:8px}
+.card p{color:var(--muted)}
+.card strong{color:#e2e8f0}
+.post-img{width:100%;height:auto;border-radius:15px;border:1px solid var(--border);margin:20px 0 8px;display:block}
+.img-caption{color:var(--muted-2);font-size:.9rem;text-align:center;margin-bottom:8px}
+.steps ol{color:var(--muted);margin:4px 0 8px 22px}
+.steps ol li{margin-bottom:10px}
+.steps ol li strong{color:#e2e8f0}
+.download-box{text-align:center}
+.container>h2{color:#fff;font-size:clamp(1.4rem,3.5vw,1.7rem);line-height:1.3;margin:36px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;text-decoration:none;border-radius:12px;font-weight:600;font-size:1rem;margin-top:20px;transition:filter .2s ease}
+.btn:hover{filter:brightness(1.1)}
+footer{text-align:center;padding:32px 20px;margin-top:44px;border-top:1px solid #334155;color:var(--muted-2);font-size:.95rem}
+footer nav{margin-top:12px}
+footer nav a{color:var(--muted);text-decoration:none;margin:0 8px;display:inline-block;padding:6px 4px}
+footer nav a:hover{color:#fff}
+@media(max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0f172a;border-bottom:1px solid var(--border);padding:8px 12px 12px}
+  .nav-links li{display:block}
+  .nav-links a{display:flex;width:100%}
+  .menu-toggle:checked ~ .nav-links{display:flex}
+  .page-header{padding:52px 20px 44px}
+}
+@media(max-width:640px){
+  .container{padding:36px 16px 20px}
+  .card{padding:22px 20px}
+  .btn{width:100%}
+}
+@media(max-width:380px){
+  .brand{font-size:1.05rem}
+  .card{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Nitesh <span>Blog</span></a>
+    <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu">
+    <label class="menu-btn" for="menu-toggle" aria-hidden="true">&#9776; Menu</label>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="10-free-ai-tools.html">AI Tools</a></li>
+      <li><a href="useful-websites.html">Useful Websites</a></li>
+      <li><a href="windows-11-tricks.html">Windows 11</a></li>
+      <li><a href="xlookup-guide.html">XLOOKUP Guide</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<header class="page-header">
+  <h1>Notion Custom Blocks: Build Your Own Widgets, Views and Tools With AI</h1>
+  <p>Notion's New Beta Lets You Ask an AI Agent to Build Exactly the Block You Need</p>
+</header>
+
+<div class="container">
+<p>Notion launched Custom Blocks in beta on 9 December 2026, and it is one of the most useful Notion updates in a while. Instead of fitting your work into Notion's built-in blocks, you can now ask the Notion Agent — or your favourite coding agent — to build a custom block, database view or full-screen page for you, such as a data visualisation or an interactive tool, powered by your own Notion data. Here is what it is, what you can build, and how to start.</p>
+
+<figure>
+<img class="post-img" src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="A person writing notes at a desk with a laptop and a cup of coffee" loading="lazy">
+<figcaption class="img-caption">Custom Blocks turn your Notion data into dashboards, trackers and tools built just for you.</figcaption>
+</figure>
+
+<section class="card">
+<h2>1. What Are Custom Blocks?</h2>
+<p>Custom Blocks are blocks you design yourself instead of choosing from Notion's standard set. You describe what you want in plain language — a chart of your spending, a visual tracker for a habit, a custom view of a project database — and an AI agent builds it for you, using the data already in your Notion workspace. The result is a block that lives in your page like any other Notion block, but does exactly what you asked for.</p>
+</section>
+<section class="card">
+<h2>2. What You Can Build With Them</h2>
+<p>Notion says you can build custom blocks, database views or full-screen pages. Practical examples include data visualisations drawn from your databases, interactive tools such as calculators or planners, custom dashboards that pull numbers from several pages at once, and trackers that show progress in a visual way instead of a plain table. If you have ever wished a Notion page could show your data as a chart instead of a list, this is the feature for that.</p>
+</section>
+<section class="card">
+<h2>3. How It Works</h2>
+<p>You ask the Notion Agent — or another coding agent you already use — to build the block, describing what it should show and how it should behave. The agent builds it from your Notion data, and you can keep refining it by asking for changes in plain language: change the chart type, add a filter, show a different date range. You do not need to write code yourself; describing the result clearly is the skill that matters.</p>
+</section>
+<section class="card">
+<h2>4. Who Can Use Custom Blocks?</h2>
+<p>Custom Blocks launched in beta, so availability may be limited at first and features can change while Notion gathers feedback. If you do not see the option in your workspace yet, check the official Notion site linked below for the latest availability, and keep your Notion app updated. Beta features often reach paying workspaces first, so check what your plan includes.</p>
+</section>
+<section class="card">
+<h2>5. Ideas Worth Trying First</h2>
+<p>Start with something small and useful: a budget dashboard that charts spending from your expense database, a habit tracker with a visual streak, a study planner that shows deadlines from your notes, a content calendar view for your blog or social posts, or a project board that highlights overdue tasks. Pick one page you already use every day — a custom block there will show you the value faster than building something from scratch.</p>
+</section>
+
+<section class="card steps">
+<h2>How to Create Your First Custom Block — Step by Step</h2>
+<ol>
+<li><strong>Open Notion</strong> and go to a page where you already keep the data you want to visualise — a database, a tracker or a project page.</li><li><strong>Ask the Notion Agent</strong> to build a custom block: describe what it should show, for example, “show my monthly spending from this database as a bar chart.”</li><li><strong>Check the result</strong> against your data — does it show the right numbers, dates and items?</li><li><strong>Refine it in plain language:</strong> ask for a different chart type, a filter, or a different date range until it looks right.</li><li><strong>Save it in the page</strong> and use it for a week before building more — one working custom block teaches you more than five half-finished ones.</li><li><strong>Try a full-screen page</strong> next if you want a dashboard: a dedicated page with several custom blocks can replace a spreadsheet you check every day.</li>
+</ol>
+<p>Because Custom Blocks are in beta, the exact steps and options may change as Notion updates the feature. If a button or menu looks different on your account, check Notion's official help pages for the current instructions.</p>
+</section>
+
+<div class="card download-box">
+<h2>Get Notion From the Official Site</h2>
+<p>Notion is free to start, and Custom Blocks are rolling out in beta. Get the official app below and check whether Custom Blocks are available in your workspace.</p>
+<a href="https://www.notion.com/" class="btn" target="_blank" rel="noopener">Download from the official site &rarr;</a>
+</div>
+
+<h2>Final Thoughts</h2>
+<p>Custom Blocks are a simple idea with a big payoff: your Notion pages can finally show your data the way you want to see it, without code. Pick one page you use every day, ask the Notion Agent to build one custom block for it, and see whether it saves you opening a spreadsheet.</p>
+
+<a href="index.html" class="btn">&larr; Back to Home</a>
+</div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Nitesh Blog | Technology Made Simple &amp; Useful</p>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="10-free-ai-tools.html">AI Tools</a>
+    <a href="useful-websites.html">Useful Websites</a>
+    <a href="windows-11-tricks.html">Windows 11</a>
+    <a href="xlookup-guide.html">XLOOKUP Guide</a>
+  </nav>
+</footer>
+</body>
+</html>
