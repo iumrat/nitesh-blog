@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cohere Transcribe 2: Free Open-Weight Speech Recognition With Word Timestamps | Nitesh Blog</title>
+<meta name="description" content="Cohere released Transcribe 2 on 7 December 2026: two open-weight speech recognition models with word-level timestamps, automatic language detection and 14 languages.">
+<meta property="og:title" content="Cohere Transcribe 2: Free Open-Weight Speech Recognition With Word Timestamps | Nitesh Blog">
+<meta property="og:description" content="Cohere released Transcribe 2 on 7 December 2026: two open-weight speech recognition models with word-level timestamps, automatic language detection and 14 languages.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blog.nitesh.cc/cohere-transcribe-2-speech-recognition.html">
+<meta property="og:image" content="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=1200&amp;q=80&amp;auto=format&amp;fit=crop">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0f172a; --surface:#16213a; --surface-2:#1e293b;
+  --border:rgba(148,163,184,.18); --text:#f1f5f9; --muted:#cbd5e1; --muted-2:#94a3b8;
+  --accent:#60a5fa; --accent-2:#a78bfa; --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;position:relative}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.menu-btn{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:#fff;font:600 .95rem 'Poppins',sans-serif;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:rgba(96,165,250,.14);color:#fff}
+.page-header{text-align:center;padding:64px 20px 56px;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.page-header h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.2;letter-spacing:-.01em;color:#fff;max-width:860px;margin:0 auto 12px}
+.page-header p{font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.6;color:#dbeafe;max-width:720px;margin:auto}
+.container{max-width:900px;margin:auto;padding:44px 20px 24px}
+.container>p{color:var(--muted);margin-bottom:20px}
+.card{background:var(--surface-2);border:1px solid var(--border);padding:26px;border-radius:15px;margin:20px 0;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.45)}
+.card h2{color:var(--accent);font-size:1.25rem;line-height:1.4;margin-bottom:8px}
+.card p{color:var(--muted)}
+.card strong{color:#e2e8f0}
+.post-img{width:100%;height:auto;border-radius:15px;border:1px solid var(--border);margin:20px 0 8px;display:block}
+.img-caption{color:var(--muted-2);font-size:.9rem;text-align:center;margin-bottom:8px}
+.steps ol{color:var(--muted);margin:4px 0 8px 22px}
+.steps ol li{margin-bottom:10px}
+.steps ol li strong{color:#e2e8f0}
+.download-box{text-align:center}
+.container>h2{color:#fff;font-size:clamp(1.4rem,3.5vw,1.7rem);line-height:1.3;margin:36px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;text-decoration:none;border-radius:12px;font-weight:600;font-size:1rem;margin-top:20px;transition:filter .2s ease}
+.btn:hover{filter:brightness(1.1)}
+footer{text-align:center;padding:32px 20px;margin-top:44px;border-top:1px solid #334155;color:var(--muted-2);font-size:.95rem}
+footer nav{margin-top:12px}
+footer nav a{color:var(--muted);text-decoration:none;margin:0 8px;display:inline-block;padding:6px 4px}
+footer nav a:hover{color:#fff}
+@media(max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0f172a;border-bottom:1px solid var(--border);padding:8px 12px 12px}
+  .nav-links li{display:block}
+  .nav-links a{display:flex;width:100%}
+  .menu-toggle:checked ~ .nav-links{display:flex}
+  .page-header{padding:52px 20px 44px}
+}
+@media(max-width:640px){
+  .container{padding:36px 16px 20px}
+  .card{padding:22px 20px}
+  .btn{width:100%}
+}
+@media(max-width:380px){
+  .brand{font-size:1.05rem}
+  .card{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Nitesh <span>Blog</span></a>
+    <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu">
+    <label class="menu-btn" for="menu-toggle" aria-hidden="true">&#9776; Menu</label>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="10-free-ai-tools.html">AI Tools</a></li>
+      <li><a href="useful-websites.html">Useful Websites</a></li>
+      <li><a href="windows-11-tricks.html">Windows 11</a></li>
+      <li><a href="xlookup-guide.html">XLOOKUP Guide</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<header class="page-header">
+  <h1>Cohere Transcribe 2: Free Open-Weight Speech Recognition With Word Timestamps</h1>
+  <p>A 2B Model and a Tiny 450M Nano Version — 14 Languages, Apache 2.0, and 30% Fewer Errors</p>
+</header>
+
+<div class="container">
+<p>Cohere released Transcribe 2 on 7 December 2026, and it is good news for anyone who turns audio into text. It is a family of two open-weight speech recognition models — Transcribe 2 with 2 billion parameters, and Transcribe 2 Nano with just 450 million — released under the Apache 2.0 licence, so anyone can download and use the weights. Cohere says Transcribe 2 is the best open model on Hugging Face's Open ASR Leaderboard, with 30% fewer English errors than its predecessor, plus word-level timestamps and automatic language detection. Here is what it does and how to try it.</p>
+
+<figure>
+<img class="post-img" src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="A microphone in a recording setup for podcasts and voice notes" loading="lazy">
+<figcaption class="img-caption">Transcribe 2 turns speech into accurate text with word-level timestamps — and the Nano version runs on consumer devices.</figcaption>
+</figure>
+
+<section class="card">
+<h2>1. What Is Transcribe 2?</h2>
+<p>Transcribe 2 is an automatic speech recognition (ASR) model from Cohere, the Canadian AI company. It listens to audio and writes out exactly what was said. The full model has 2 billion parameters; the Nano version has 450 million, a quarter of the size of the original Cohere Transcribe, yet with a lower English word error rate. Both support 14 languages: English, French, German, Italian, Spanish, Portuguese, Greek, Dutch, Polish, Mandarin Chinese, Japanese, Korean, Vietnamese and Arabic.</p>
+</section>
+<section class="card">
+<h2>2. How Accurate Is It?</h2>
+<p>Cohere reports a 4.39% word error rate across seven English datasets on the Hugging Face Open ASR Leaderboard — the best score of any open model, and third overall. It also leads the far-field leaderboard, which tests audio recorded from a distance with background noise and echo. On six European languages it averages 2.55% word error rate. It also almost never hallucinates words on non-speech audio: 0.00% on the HushBench test, down from 48.71% for the previous model. These are Cohere's own benchmark numbers, so treat them as the company's claims rather than independent tests.</p>
+</section>
+<section class="card">
+<h2>3. Word Timestamps and Clean Transcripts</h2>
+<p>The most useful new feature is word-level timestamps: every word in the transcript comes with a time accurate to 10 milliseconds, produced in the same pass as the transcription, so you can click a word and jump to that exact moment in the audio. The model also detects the language automatically, and offers two transcript styles — verbatim, which keeps every word including fillers, and clean, which drops filler words and repetitions for dictation apps. It is also 4 to 7 times faster than competing open models that support word timestamps.</p>
+</section>
+<section class="card">
+<h2>4. Three Ways to Use It</h2>
+<p>You can try Transcribe 2 through Cohere's API, which offers free rate-limited access for experimenting — existing users just change the model name to cohere-transcribe-2.0 or cohere-transcribe-2.0-nano. You can download the open weights from Hugging Face and run them yourself with Transformers or vLLM, including offline on your own hardware. Or you can try the free demo Space on Hugging Face with no setup at all. Pay-as-you-go access on OpenRouter is listed as coming soon, and dedicated production deployments run on one NVIDIA H100 GPU per replica through Cohere's Model Vault.</p>
+</section>
+<section class="card">
+<h2>5. What It Cannot Do (Yet)</h2>
+<p>Two limits from the model card are worth knowing. Transcribe 2 does not label who is speaking — it cannot tell speakers apart, so for multi-speaker audio you need a separate diarization model. And it transcribes offline audio rather than streaming word by word, so it is not built for live captioning. If your work is meetings with several speakers or real-time transcription, check those limits before switching your workflow to it.</p>
+</section>
+
+<section class="card steps">
+<h2>How to Try Cohere Transcribe 2 — Step by Step</h2>
+<ol>
+<li><strong>Try the free demo first:</strong> open Cohere's official announcement linked below and follow it to the Hugging Face demo Space — no setup needed.</li><li><strong>Upload or record audio</strong> in one of the 14 supported languages and get a transcript with word-level timestamps.</li><li><strong>Click a word in the transcript</strong> to jump to that exact moment in the audio, and compare the verbatim and clean transcript styles.</li><li><strong>For your own projects, get a free Cohere API key</strong> and send audio to the v2 audio transcriptions endpoint with model cohere-transcribe-2.0.</li><li><strong>To run it offline,</strong> download the open weights from Hugging Face and run them with Transformers or vLLM — the Nano version is small enough for consumer devices.</li><li><strong>Check speaker labels separately:</strong> if your audio has several speakers, pair Transcribe 2 with a diarization model, since it does not label speakers itself.</li>
+</ol>
+<p>The Cohere API trial is free but rate-limited (20 requests per minute, 1,000 per month, non-commercial use). OpenRouter pay-as-you-go pricing is coming soon — check Cohere's pricing page for the latest rates.</p>
+</section>
+
+<div class="card download-box">
+<h2>Get Transcribe 2 From the Official Cohere Announcement</h2>
+<p>Transcribe 2 is free and open-weight under Apache 2.0. Read Cohere's official announcement below — it links to the Hugging Face weights, the demo Space and the API docs.</p>
+<a href="https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07" class="btn" target="_blank" rel="noopener">Download from the official site &rarr;</a>
+</div>
+
+<h2>Final Thoughts</h2>
+<p>If you transcribe meetings, lectures, podcasts or interviews, Transcribe 2 is worth a try: it is free, open, accurate, and the word timestamps make long recordings genuinely searchable. Try the demo with a real recording of yours — a 10-minute meeting is a better test than any benchmark number.</p>
+
+<a href="index.html" class="btn">&larr; Back to Home</a>
+</div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Nitesh Blog | Technology Made Simple &amp; Useful</p>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="10-free-ai-tools.html">AI Tools</a>
+    <a href="useful-websites.html">Useful Websites</a>
+    <a href="windows-11-tricks.html">Windows 11</a>
+    <a href="xlookup-guide.html">XLOOKUP Guide</a>
+  </nav>
+</footer>
+</body>
+</html>

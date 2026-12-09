@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copilot in Excel Can Now Build Whole Spreadsheets for You: Editing With Copilot Explained | Nitesh Blog</title>
+<meta name="description" content="Microsoft's Copilot in Excel now edits workbooks directly: it builds multi-sheet models, inspects formulas and creates scenarios. Satya Nadella says the new models can finally handle complex spreadsheets.">
+<meta property="og:title" content="Copilot in Excel Can Now Build Whole Spreadsheets for You: Editing With Copilot Explained | Nitesh Blog">
+<meta property="og:description" content="Microsoft's Copilot in Excel now edits workbooks directly: it builds multi-sheet models, inspects formulas and creates scenarios. Satya Nadella says the new models can finally handle complex spreadsheets.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blog.nitesh.cc/copilot-excel-edit-mode-agent.html">
+<meta property="og:image" content="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&amp;q=80&amp;auto=format&amp;fit=crop">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0f172a; --surface:#16213a; --surface-2:#1e293b;
+  --border:rgba(148,163,184,.18); --text:#f1f5f9; --muted:#cbd5e1; --muted-2:#94a3b8;
+  --accent:#60a5fa; --accent-2:#a78bfa; --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;position:relative}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.menu-btn{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:#fff;font:600 .95rem 'Poppins',sans-serif;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:rgba(96,165,250,.14);color:#fff}
+.page-header{text-align:center;padding:64px 20px 56px;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.page-header h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.2;letter-spacing:-.01em;color:#fff;max-width:860px;margin:0 auto 12px}
+.page-header p{font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.6;color:#dbeafe;max-width:720px;margin:auto}
+.container{max-width:900px;margin:auto;padding:44px 20px 24px}
+.container>p{color:var(--muted);margin-bottom:20px}
+.card{background:var(--surface-2);border:1px solid var(--border);padding:26px;border-radius:15px;margin:20px 0;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.45)}
+.card h2{color:var(--accent);font-size:1.25rem;line-height:1.4;margin-bottom:8px}
+.card p{color:var(--muted)}
+.card strong{color:#e2e8f0}
+.post-img{width:100%;height:auto;border-radius:15px;border:1px solid var(--border);margin:20px 0 8px;display:block}
+.img-caption{color:var(--muted-2);font-size:.9rem;text-align:center;margin-bottom:8px}
+.steps ol{color:var(--muted);margin:4px 0 8px 22px}
+.steps ol li{margin-bottom:10px}
+.steps ol li strong{color:#e2e8f0}
+.download-box{text-align:center}
+.container>h2{color:#fff;font-size:clamp(1.4rem,3.5vw,1.7rem);line-height:1.3;margin:36px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;text-decoration:none;border-radius:12px;font-weight:600;font-size:1rem;margin-top:20px;transition:filter .2s ease}
+.btn:hover{filter:brightness(1.1)}
+footer{text-align:center;padding:32px 20px;margin-top:44px;border-top:1px solid #334155;color:var(--muted-2);font-size:.95rem}
+footer nav{margin-top:12px}
+footer nav a{color:var(--muted);text-decoration:none;margin:0 8px;display:inline-block;padding:6px 4px}
+footer nav a:hover{color:#fff}
+@media(max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0f172a;border-bottom:1px solid var(--border);padding:8px 12px 12px}
+  .nav-links li{display:block}
+  .nav-links a{display:flex;width:100%}
+  .menu-toggle:checked ~ .nav-links{display:flex}
+  .page-header{padding:52px 20px 44px}
+}
+@media(max-width:640px){
+  .container{padding:36px 16px 20px}
+  .card{padding:22px 20px}
+  .btn{width:100%}
+}
+@media(max-width:380px){
+  .brand{font-size:1.05rem}
+  .card{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Nitesh <span>Blog</span></a>
+    <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu">
+    <label class="menu-btn" for="menu-toggle" aria-hidden="true">&#9776; Menu</label>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="10-free-ai-tools.html">AI Tools</a></li>
+      <li><a href="useful-websites.html">Useful Websites</a></li>
+      <li><a href="windows-11-tricks.html">Windows 11</a></li>
+      <li><a href="xlookup-guide.html">XLOOKUP Guide</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<header class="page-header">
+  <h1>Copilot in Excel Can Now Build Whole Spreadsheets for You: Editing With Copilot Explained</h1>
+  <p>Microsoft's Agent Mode Is Now Called Editing With Copilot — It Plans, Builds and Checks Multi-Sheet Models</p>
+</header>
+
+<div class="container">
+<p>Copilot in Excel has changed from a chatbot that suggests formulas into an agent that does the work. Microsoft now calls the capability Editing with Copilot in Excel — the feature previously known as Agent Mode — and it can plan a multi-step job, edit your workbook directly, check its own results and fix mistakes. Microsoft CEO Satya Nadella said on 3 December 2026 that earlier AI models simply were not capable enough for complex workbook tasks, and the new models are. Here is what Editing with Copilot does, what it needs, and how to try it safely.</p>
+
+<figure>
+<img class="post-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="A data dashboard with charts and graphs on a screen" loading="lazy">
+<figcaption class="img-caption">Editing with Copilot turns a plain-language brief into formulas, sheets, charts and PivotTables.</figcaption>
+</figure>
+
+<section class="card">
+<h2>1. From Chatbot to Workbook Agent</h2>
+<p>The old Copilot in Excel answered questions and suggested single formulas. Editing with Copilot is different: you describe the outcome — “build a budget-versus-actual model from this transactions table” — and Copilot creates a step-by-step plan, then carries it out inside the workbook: adding sheets, writing formulas, creating PivotTables and charts, formatting the report, and checking the result. You can watch its reasoning in the pane while it works, pause or stop it at any time, and undo changes you do not like. Microsoft is simplifying the language around it, so you may still see “Agent Mode” in older articles — it is the same capability.</p>
+</section>
+<section class="card">
+<h2>2. Three Modes: Edit, Plan and Chat</h2>
+<p>Copilot in Excel now offers three modes. Edit mode is the default: Copilot makes changes directly in your workbook. Plan mode first writes out a structured plan for you to review and confirm before anything changes — the right choice for financially important work. Chat mode only answers and analyses, without touching the file. You switch between them from the menu above the prompt box, where you will see Allow editing when editing is on. Pick Plan mode whenever the numbers matter and you want to check the approach first.</p>
+</section>
+<section class="card">
+<h2>3. What Nadella Says Has Changed</h2>
+<p>On the Sources podcast on 3 December, Nadella described two improvements: creating a complex spreadsheet, then interacting with it in meaningful detail. His examples were a supply-chain optimisation workbook with scenarios spread across different sheets, and selecting a cell in a data-centre spreadsheet and asking the Excel agent to examine its formula and produce additional scenario sheets. Microsoft's own benchmark, SpreadsheetBench, puts Agent Mode at 57.2%, up from roughly 20% for the older Copilot in Excel — still below the 71.3% scored by skilled humans, which is why Microsoft says to review important results before relying on them.</p>
+</section>
+<section class="card">
+<h2>4. What It Can Build</h2>
+<p>Editing with Copilot is most useful when a job has several related steps. It can build a first-pass budget-versus-actual model, revenue forecast, headcount plan, cash-flow schedule, inventory plan, sales-pipeline summary, scenario table or KPI dashboard with charts or PivotTables. It can reshape messy data into a clean table, generate and explain formulas, fix broken ones, apply conditional formatting and data validation, and summarise a workbook in plain words. Everything it creates uses Excel's built-in features, so the result stays editable and recalculates like normal Excel.</p>
+</section>
+<section class="card">
+<h2>5. What You Need — and the Limits</h2>
+<p>Editing with Copilot requires a Microsoft 365 Personal or Family subscription with an AI credits plan, a Microsoft 365 Premium subscription, a commercial Microsoft 365 Copilot subscription, or a Copilot Chat-eligible business or enterprise subscription. Premium subscribers can switch between Anthropic Claude and OpenAI GPT models with the model picker. Edit, chat and plan modes work on Windows, Mac and the web; edit mode is rolling out to iPad and iPhone, and chat mode is available on Android. And the honest limit: Copilot can make mistakes, misread data or produce wrong results. Microsoft's own FAQ warns against using it for decisions in sensitive areas such as finance, legal or medical work without checking — treat its output as a draft, not a final answer.</p>
+</section>
+
+<section class="card steps">
+<h2>How to Try Editing With Copilot in Excel — Step by Step</h2>
+<ol>
+<li><strong>Check your licence:</strong> you need Microsoft 365 Personal or Family with an AI credits plan, Microsoft 365 Premium, or a commercial Copilot subscription. Go to your Microsoft 365 account settings to confirm.</li><li><strong>Open a workbook in Excel</strong> — on Windows, Mac or the web — and select Home &gt; Copilot to open the pane.</li><li><strong>Choose Plan mode first</strong> for anything important: it shows you the plan before Copilot changes anything.</li><li><strong>Describe the outcome in plain words,</strong> for example: “From this transactions table, build a monthly budget-versus-actual report on a new sheet, with a chart and a variance column.”</li><li><strong>Watch the plan run</strong> in the pane, then check every formula and total yourself — click through the new sheets and verify the numbers against your source data.</li><li><strong>Ask follow-ups in the same chat:</strong> “add a scenario sheet with 10% higher costs” or “explain the formula in cell D12” — then save once you are happy.</li>
+</ol>
+<p>Copilot's results can be wrong, so always verify formulas and totals before sharing a workbook or using it for decisions. Use Plan mode for complex or financially important work.</p>
+</section>
+
+<div class="card download-box">
+<h2>Read Microsoft's Official Copilot in Excel FAQ</h2>
+<p>Editing with Copilot is built into Excel — there is nothing to download. Read Microsoft's official FAQ below to check your licence, platforms and the three modes.</p>
+<a href="https://support.microsoft.com/en-us/excel/copilot/frequently-asked-questions-about-copilot-in-excel" class="btn" target="_blank" rel="noopener">Download from the official site &rarr;</a>
+</div>
+
+<h2>Final Thoughts</h2>
+<p>Editing with Copilot is the first version of Excel AI that can genuinely do a multi-step job instead of answering one question. Start with Plan mode and a real workbook you already understand — a monthly budget or a sales tracker — and check its work carefully. If it builds a clean model you can verify, it just saved you an afternoon.</p>
+
+<a href="index.html" class="btn">&larr; Back to Home</a>
+</div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Nitesh Blog | Technology Made Simple &amp; Useful</p>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="10-free-ai-tools.html">AI Tools</a>
+    <a href="useful-websites.html">Useful Websites</a>
+    <a href="windows-11-tricks.html">Windows 11</a>
+    <a href="xlookup-guide.html">XLOOKUP Guide</a>
+  </nav>
+</footer>
+</body>
+</html>

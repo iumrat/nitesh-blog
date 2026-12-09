@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word, Excel and PowerPoint Now Save New Files to OneDrive Automatically | Nitesh Blog</title>
+<meta name="description" content="Microsoft announced on 3 December 2026 that Word, Excel and PowerPoint for Windows now save new files automatically to OneDrive, with AutoSave on from the first keystroke.">
+<meta property="og:title" content="Word, Excel and PowerPoint Now Save New Files to OneDrive Automatically | Nitesh Blog">
+<meta property="og:description" content="Microsoft announced on 3 December 2026 that Word, Excel and PowerPoint for Windows now save new files automatically to OneDrive, with AutoSave on from the first keystroke.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blog.nitesh.cc/office-autosave-onedrive-new-files.html">
+<meta property="og:image" content="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1200&amp;q=80&amp;auto=format&amp;fit=crop">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0f172a; --surface:#16213a; --surface-2:#1e293b;
+  --border:rgba(148,163,184,.18); --text:#f1f5f9; --muted:#cbd5e1; --muted-2:#94a3b8;
+  --accent:#60a5fa; --accent-2:#a78bfa; --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;position:relative}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.menu-btn{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:#fff;font:600 .95rem 'Poppins',sans-serif;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:rgba(96,165,250,.14);color:#fff}
+.page-header{text-align:center;padding:64px 20px 56px;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.page-header h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.2;letter-spacing:-.01em;color:#fff;max-width:860px;margin:0 auto 12px}
+.page-header p{font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.6;color:#dbeafe;max-width:720px;margin:auto}
+.container{max-width:900px;margin:auto;padding:44px 20px 24px}
+.container>p{color:var(--muted);margin-bottom:20px}
+.card{background:var(--surface-2);border:1px solid var(--border);padding:26px;border-radius:15px;margin:20px 0;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.45)}
+.card h2{color:var(--accent);font-size:1.25rem;line-height:1.4;margin-bottom:8px}
+.card p{color:var(--muted)}
+.card strong{color:#e2e8f0}
+.post-img{width:100%;height:auto;border-radius:15px;border:1px solid var(--border);margin:20px 0 8px;display:block}
+.img-caption{color:var(--muted-2);font-size:.9rem;text-align:center;margin-bottom:8px}
+.steps ol{color:var(--muted);margin:4px 0 8px 22px}
+.steps ol li{margin-bottom:10px}
+.steps ol li strong{color:#e2e8f0}
+.download-box{text-align:center}
+.container>h2{color:#fff;font-size:clamp(1.4rem,3.5vw,1.7rem);line-height:1.3;margin:36px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;text-decoration:none;border-radius:12px;font-weight:600;font-size:1rem;margin-top:20px;transition:filter .2s ease}
+.btn:hover{filter:brightness(1.1)}
+footer{text-align:center;padding:32px 20px;margin-top:44px;border-top:1px solid #334155;color:var(--muted-2);font-size:.95rem}
+footer nav{margin-top:12px}
+footer nav a{color:var(--muted);text-decoration:none;margin:0 8px;display:inline-block;padding:6px 4px}
+footer nav a:hover{color:#fff}
+@media(max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0f172a;border-bottom:1px solid var(--border);padding:8px 12px 12px}
+  .nav-links li{display:block}
+  .nav-links a{display:flex;width:100%}
+  .menu-toggle:checked ~ .nav-links{display:flex}
+  .page-header{padding:52px 20px 44px}
+}
+@media(max-width:640px){
+  .container{padding:36px 16px 20px}
+  .card{padding:22px 20px}
+  .btn{width:100%}
+}
+@media(max-width:380px){
+  .brand{font-size:1.05rem}
+  .card{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Nitesh <span>Blog</span></a>
+    <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu">
+    <label class="menu-btn" for="menu-toggle" aria-hidden="true">&#9776; Menu</label>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="10-free-ai-tools.html">AI Tools</a></li>
+      <li><a href="useful-websites.html">Useful Websites</a></li>
+      <li><a href="windows-11-tricks.html">Windows 11</a></li>
+      <li><a href="xlookup-guide.html">XLOOKUP Guide</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<header class="page-header">
+  <h1>Word, Excel and PowerPoint Now Save New Files to OneDrive Automatically</h1>
+  <p>No More Lost Work: New Documents Start in the Cloud With AutoSave On — Here's How It Works</p>
+</header>
+
+<div class="container">
+<p>Microsoft is changing how Word, Excel and PowerPoint create files on Windows. Announced on 3 December 2026 on the Microsoft 365 Insider blog, new documents are now saved automatically to OneDrive or your preferred cloud location — with AutoSave switched on from the very first keystroke. That means no more losing a document because you forgot to save it, and your files are available on every device from the moment you start typing. Here is how it works, how to turn it on, and how to go back to the old way if you prefer it.</p>
+
+<figure>
+<img class="post-img" src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Network cables and servers representing cloud storage" loading="lazy">
+<figcaption class="img-caption">New Word, Excel and PowerPoint files now start life in the cloud, with AutoSave already on.</figcaption>
+</figure>
+
+<section class="card">
+<h2>1. What Changes When You Create a File</h2>
+<p>After the update, a welcome screen appears asking you to confirm the new way of creating files and pick where new files will be saved — OneDrive by default, or another cloud location you choose. Once you opt in, every new document starts in the cloud with AutoSave already toggled on and the status showing “Saved”. You can start working straight away, confident that every change is being saved as you go. If you close a document before renaming it, Office asks whether to Discard or Keep it — an empty document is discarded without asking.</p>
+</section>
+<section class="card">
+<h2>2. Goodbye Document1: Files Get Date-Based Names</h2>
+<p>New files are no longer called Document1, Book1 or Presentation1. Instead they get a name based on the date, so you can tell them apart later. Press Ctrl + S at any time to give the file a proper name or move it somewhere else, then click Confirm. If the folder you want is not in the drop-down list, choose More options to put the file anywhere you have access to. To change where new files go by default, right-click any cloud folder and choose Set as Default Location.</p>
+</section>
+<section class="card">
+<h2>3. Why Microsoft Is Doing This</h2>
+<p>Microsoft lists four benefits. Never lose your progress: creation in the cloud means your document is saved automatically as you go. Flexible control: you still choose names, locations and organisation, in OneDrive, SharePoint or other supported cloud locations. Access from anywhere: files are instantly available on your Android, iOS or Mac devices or in a browser, and edits sync everywhere. Easy collaboration: just share the cloud file and others can comment and edit with you, with AutoSave keeping everyone up to date in real time. For businesses, cloud files are also automatically covered by the company's security rules and labelling.</p>
+</section>
+<section class="card">
+<h2>4. Availability: Who Gets It and When</h2>
+<p>The feature is available to Word, Excel and PowerPoint for Windows users running Version 2610 (Build 20527.20016) or later, and it is rolling out gradually to Insiders — so it may not appear on your PC yet. An earlier version covering Word for Windows only has been available on a limited basis since summer 2025; this new version covers all three apps. Similar functionality is now available on iOS, and Word, Excel and PowerPoint for Mac are due to get it in summer 2027. Microsoft notes these are preview features, so behaviour may change before general release.</p>
+</section>
+<section class="card">
+<h2>5. Two Things to Watch Out For</h2>
+<p>First, every new file counts towards your OneDrive storage, so a habit of creating files and abandoning them will quietly eat your quota — use the Discard option when you close something you do not need. Second, this is opt-in: you can skip the welcome screen and keep working the old way. If you change your mind later, go to File &gt; Options &gt; Save and change File Creation Settings to switch between automatic cloud creation and the traditional way. In workplaces, IT administrators can enforce, prevent or defer the feature for their organisation.</p>
+</section>
+
+<section class="card steps">
+<h2>How to Turn On Automatic Cloud Saving — Step by Step</h2>
+<ol>
+<li><strong>Update Office:</strong> you need Word, Excel or PowerPoint for Windows, Version 2610 (Build 20527.20016) or later. Open any Office app, go to File &gt; Account &gt; Update Options &gt; Update Now.</li><li><strong>Watch for the welcome screen</strong> after the update — it asks you to confirm the new file creation model and pick where new files will be saved.</li><li><strong>Choose your save location:</strong> OneDrive by default, or pick another cloud location. You can change this later by right-clicking a cloud folder and choosing Set as Default Location.</li><li><strong>Create a new document</strong> and check the top of the window: AutoSave should be ON and the status should say “Saved”.</li><li><strong>Rename it properly:</strong> press Ctrl + S, type a real name, pick the folder, and click Confirm.</li><li><strong>To go back to the old way:</strong> go to File &gt; Options &gt; Save &gt; File Creation Settings and switch back to traditional file creation.</li>
+</ol>
+<p>This is a gradual Insider rollout — if you do not see the welcome screen yet, your account has not received it. Remember that new files count towards your OneDrive storage quota.</p>
+</section>
+
+<div class="card download-box">
+<h2>Read Microsoft's Official Announcement</h2>
+<p>Automatic cloud saving is a feature update inside Word, Excel and PowerPoint — not a separate download. Read Microsoft's official Insider blog post below for the full details.</p>
+<a href="https://techcommunity.microsoft.com/blog/microsoft365insiderblog/save-new-files-automatically-to-the-cloud-in-microsoft-365-apps-for-windows/4572621" class="btn" target="_blank" rel="noopener">Download from the official site &rarr;</a>
+</div>
+
+<h2>Final Thoughts</h2>
+<p>This is a small change that removes a real annoyance: the document you lose because you never pressed save. Opt in when the welcome screen appears, rename your files with Ctrl + S as you go, and keep an eye on your OneDrive storage. If you hate it, File Creation Settings in Options &gt; Save takes you straight back to the old way.</p>
+
+<a href="index.html" class="btn">&larr; Back to Home</a>
+</div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Nitesh Blog | Technology Made Simple &amp; Useful</p>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="10-free-ai-tools.html">AI Tools</a>
+    <a href="useful-websites.html">Useful Websites</a>
+    <a href="windows-11-tricks.html">Windows 11</a>
+    <a href="xlookup-guide.html">XLOOKUP Guide</a>
+  </nav>
+</footer>
+</body>
+</html>
