@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLUX 3.1 Video: Turn Photos, Clips and Music Into One AI Video With Sound | Nitesh Blog</title>
+<meta name="description" content="Black Forest Labs released FLUX 3.1 Video on 9 December 2026: a reference-to-video model that builds short clips with synchronised sound from up to eight image, video and audio references.">
+<meta property="og:title" content="FLUX 3.1 Video: Turn Photos, Clips and Music Into One AI Video With Sound | Nitesh Blog">
+<meta property="og:description" content="Black Forest Labs released FLUX 3.1 Video on 9 December 2026: a reference-to-video model that builds short clips with synchronised sound from up to eight image, video and audio references.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blog.nitesh.cc/flux-3-1-video-ai-video-generator.html">
+<meta property="og:image" content="https://images.unsplash.com/photo-1574717024653-61fd2cf4d568?w=1200&amp;q=80&amp;auto=format&amp;fit=crop">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0f172a; --surface:#16213a; --surface-2:#1e293b;
+  --border:rgba(148,163,184,.18); --text:#f1f5f9; --muted:#cbd5e1; --muted-2:#94a3b8;
+  --accent:#60a5fa; --accent-2:#a78bfa; --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;position:relative}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.menu-btn{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:#fff;font:600 .95rem 'Poppins',sans-serif;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:rgba(96,165,250,.14);color:#fff}
+.page-header{text-align:center;padding:64px 20px 56px;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.page-header h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.2;letter-spacing:-.01em;color:#fff;max-width:860px;margin:0 auto 12px}
+.page-header p{font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.6;color:#dbeafe;max-width:720px;margin:auto}
+.container{max-width:900px;margin:auto;padding:44px 20px 24px}
+.container>p{color:var(--muted);margin-bottom:20px}
+.card{background:var(--surface-2);border:1px solid var(--border);padding:26px;border-radius:15px;margin:20px 0;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.45)}
+.card h2{color:var(--accent);font-size:1.25rem;line-height:1.4;margin-bottom:8px}
+.card p{color:var(--muted)}
+.card strong{color:#e2e8f0}
+.post-img{width:100%;height:auto;border-radius:15px;border:1px solid var(--border);margin:20px 0 8px;display:block}
+.img-caption{color:var(--muted-2);font-size:.9rem;text-align:center;margin-bottom:8px}
+.steps ol{color:var(--muted);margin:4px 0 8px 22px}
+.steps ol li{margin-bottom:10px}
+.steps ol li strong{color:#e2e8f0}
+.download-box{text-align:center}
+.container>h2{color:#fff;font-size:clamp(1.4rem,3.5vw,1.7rem);line-height:1.3;margin:36px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;text-decoration:none;border-radius:12px;font-weight:600;font-size:1rem;margin-top:20px;transition:filter .2s ease}
+.btn:hover{filter:brightness(1.1)}
+footer{text-align:center;padding:32px 20px;margin-top:44px;border-top:1px solid #334155;color:var(--muted-2);font-size:.95rem}
+footer nav{margin-top:12px}
+footer nav a{color:var(--muted);text-decoration:none;margin:0 8px;display:inline-block;padding:6px 4px}
+footer nav a:hover{color:#fff}
+@media(max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0f172a;border-bottom:1px solid var(--border);padding:8px 12px 12px}
+  .nav-links li{display:block}
+  .nav-links a{display:flex;width:100%}
+  .menu-toggle:checked ~ .nav-links{display:flex}
+  .page-header{padding:52px 20px 44px}
+}
+@media(max-width:640px){
+  .container{padding:36px 16px 20px}
+  .card{padding:22px 20px}
+  .btn{width:100%}
+}
+@media(max-width:380px){
+  .brand{font-size:1.05rem}
+  .card{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Nitesh <span>Blog</span></a>
+    <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu">
+    <label class="menu-btn" for="menu-toggle" aria-hidden="true">&#9776; Menu</label>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="10-free-ai-tools.html">AI Tools</a></li>
+      <li><a href="useful-websites.html">Useful Websites</a></li>
+      <li><a href="windows-11-tricks.html">Windows 11</a></li>
+      <li><a href="xlookup-guide.html">XLOOKUP Guide</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<header class="page-header">
+  <h1>FLUX 3.1 Video: Turn Photos, Clips and Music Into One AI Video With Sound</h1>
+  <p>Black Forest Labs' New Model Takes Up to 8 References at Once — Ranked #1 for Reference-to-Video on Launch Day</p>
+</header>
+
+<div class="container">
+<p>Black Forest Labs released FLUX 3.1 Video on 9 December 2026, a new AI video model built around a simple idea: start from assets you already have. Instead of describing everything in a text prompt, you hand it up to eight references — product photos, a face, a location, a dance clip, a voice — and it builds a short clip with synchronised sound, keeping characters and products consistent from shot to shot. It launched at number one on both of Design Arena's reference-to-video leaderboards. Here is what it does and how to try it.</p>
+
+<figure>
+<img class="post-img" src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d568?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="A video camera and film production equipment on set" loading="lazy">
+<figcaption class="img-caption">FLUX 3.1 Video builds short clips with sound from the photos, clips and audio you already have.</figcaption>
+</figure>
+
+<section class="card">
+<h2>1. What Is FLUX 3.1 Video?</h2>
+<p>FLUX 3.1 Video is a reference-to-video model from Black Forest Labs (BFL), the German lab behind the FLUX image models. BFL calls the mixed-input workflow Omni Reference: one request can combine images, video clips and audio, and you say in the prompt what each one should contribute. The model then produces a short video with a synchronised soundtrack. Every output is an MP4 file at 24 frames per second, in HD to 4K, with fast and quality settings to trade speed against detail.</p>
+</section>
+<section class="card">
+<h2>2. Up to 8 References in One Request</h2>
+<p>The headline number is eight: up to eight mixed references per request. That is what makes it different from text-to-video tools. A product photo stays the same product across shots, a face stays the same face, and a voice or music track can be part of the same request. For shops, that means a catalogue photo can become a product video without the product changing shape halfway through; for creators, a character sheet can stay consistent across a scene.</p>
+</section>
+<section class="card">
+<h2>3. Ranked #1 on Launch Day — and Fast</h2>
+<p>BFL says FLUX 3.1 Video debuted at number one on both of Design Arena's reference-to-video leaderboards on 9 December, where people compare two videos blind. On the multi-image to video board it scored 1,338, ahead of Seedance 2.5 at 1,322 and MiniMax H3 at 1,302. The company also reports a 5-second 720p clip from two reference images in 28.1 seconds — more than 2.4 times faster than the average model at its quality setting. These are BFL's own claims, so treat them as the company's numbers rather than independent tests.</p>
+</section>
+<section class="card">
+<h2>4. What It Costs</h2>
+<p>FLUX 3.1 Video is generally available through the BFL API, and you can try Omni Reference in the browser in FLUX Studio. List prices run from $0.10 to $0.44 per output second depending on resolution, so a 10-second Full HD clip lists at about $2.30. BFL is running a launch discount: 50% off from 9 to 23 December 2026, then 25% off from 23 December to 6 January 2027. Check the BFL pricing page for the latest rates before a big project.</p>
+</section>
+<section class="card">
+<h2>5. What It Is Best For — and Its Limits</h2>
+<p>FLUX 3.1 Video is strongest for short clips where consistency matters: product videos, character-driven scenes, turning a still into a moving shot, or editing a clip with a reference. It is a paid API model with no open weights and no free tier announced at launch, so it is a tool for people making videos regularly rather than a casual toy. As with every AI video tool, check the output frame by frame before publishing — hands, faces and text can still go wrong.</p>
+</section>
+
+<section class="card steps">
+<h2>How to Try FLUX 3.1 Video — Step by Step</h2>
+<ol>
+<li><strong>Open the official Black Forest Labs site</strong> using the link below and go to FLUX Studio to try it in the browser.</li><li><strong>Gather your references first:</strong> a product photo, a face photo, a location shot, or a short clip and an audio file — up to eight in one request.</li><li><strong>Write one clear prompt</strong> saying what each reference should do, for example: “Use the first photo for the product, the second for the background, keep the product identical.”</li><li><strong>Start with the fast setting</strong> for a cheap test clip, then switch to quality for the final version.</li><li><strong>Watch the whole clip before using it:</strong> check the product, face and hands in every shot, and listen to the synced audio.</li><li><strong>Try it before 23 December</strong> to use the 50% launch discount while it lasts.</li>
+</ol>
+<p>FLUX 3.1 Video is a paid API model — list prices $0.10 to $0.44 per output second, 50% off until 23 December 2026. No open weights or free tier were announced at launch.</p>
+</section>
+
+<div class="card download-box">
+<h2>Try FLUX 3.1 Video on the Official Black Forest Labs Site</h2>
+<p>FLUX 3.1 Video is available through the BFL API and FLUX Studio. Visit Black Forest Labs' official site below to try Omni Reference in the browser.</p>
+<a href="https://bfl.ai/" class="btn" target="_blank" rel="noopener">Download from the official site &rarr;</a>
+</div>
+
+<h2>Final Thoughts</h2>
+<p>FLUX 3.1 Video is the most practical AI video launch of the month: it starts from things you already own — photos, clips, audio — and keeps them consistent. If you make product videos or short social clips, the 50% launch discount makes this a cheap week to test it. Try one real product photo first and see whether the result is actually usable.</p>
+
+<a href="index.html" class="btn">&larr; Back to Home</a>
+</div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Nitesh Blog | Technology Made Simple &amp; Useful</p>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="10-free-ai-tools.html">AI Tools</a>
+    <a href="useful-websites.html">Useful Websites</a>
+    <a href="windows-11-tricks.html">Windows 11</a>
+    <a href="xlookup-guide.html">XLOOKUP Guide</a>
+  </nav>
+</footer>
+</body>
+</html>

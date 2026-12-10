@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Explore: Find and Reuse AI Tools Your Coworkers Already Built | Nitesh Blog</title>
+<meta name="description" content="Anthropic launched Claude Explore in beta on 9 December 2026: a page where teams find, reuse and remix artifacts their coworkers made with Claude, plus a public gallery.">
+<meta property="og:title" content="Claude Explore: Find and Reuse AI Tools Your Coworkers Already Built | Nitesh Blog">
+<meta property="og:description" content="Anthropic launched Claude Explore in beta on 9 December 2026: a page where teams find, reuse and remix artifacts their coworkers made with Claude, plus a public gallery.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blog.nitesh.cc/claude-explore-shared-artifacts.html">
+<meta property="og:image" content="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&amp;q=80&amp;auto=format&amp;fit=crop">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0f172a; --surface:#16213a; --surface-2:#1e293b;
+  --border:rgba(148,163,184,.18); --text:#f1f5f9; --muted:#cbd5e1; --muted-2:#94a3b8;
+  --accent:#60a5fa; --accent-2:#a78bfa; --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;position:relative}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.menu-btn{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:#fff;font:600 .95rem 'Poppins',sans-serif;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:rgba(96,165,250,.14);color:#fff}
+.page-header{text-align:center;padding:64px 20px 56px;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.page-header h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.2;letter-spacing:-.01em;color:#fff;max-width:860px;margin:0 auto 12px}
+.page-header p{font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.6;color:#dbeafe;max-width:720px;margin:auto}
+.container{max-width:900px;margin:auto;padding:44px 20px 24px}
+.container>p{color:var(--muted);margin-bottom:20px}
+.card{background:var(--surface-2);border:1px solid var(--border);padding:26px;border-radius:15px;margin:20px 0;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.45)}
+.card h2{color:var(--accent);font-size:1.25rem;line-height:1.4;margin-bottom:8px}
+.card p{color:var(--muted)}
+.card strong{color:#e2e8f0}
+.post-img{width:100%;height:auto;border-radius:15px;border:1px solid var(--border);margin:20px 0 8px;display:block}
+.img-caption{color:var(--muted-2);font-size:.9rem;text-align:center;margin-bottom:8px}
+.steps ol{color:var(--muted);margin:4px 0 8px 22px}
+.steps ol li{margin-bottom:10px}
+.steps ol li strong{color:#e2e8f0}
+.download-box{text-align:center}
+.container>h2{color:#fff;font-size:clamp(1.4rem,3.5vw,1.7rem);line-height:1.3;margin:36px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;text-decoration:none;border-radius:12px;font-weight:600;font-size:1rem;margin-top:20px;transition:filter .2s ease}
+.btn:hover{filter:brightness(1.1)}
+footer{text-align:center;padding:32px 20px;margin-top:44px;border-top:1px solid #334155;color:var(--muted-2);font-size:.95rem}
+footer nav{margin-top:12px}
+footer nav a{color:var(--muted);text-decoration:none;margin:0 8px;display:inline-block;padding:6px 4px}
+footer nav a:hover{color:#fff}
+@media(max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0f172a;border-bottom:1px solid var(--border);padding:8px 12px 12px}
+  .nav-links li{display:block}
+  .nav-links a{display:flex;width:100%}
+  .menu-toggle:checked ~ .nav-links{display:flex}
+  .page-header{padding:52px 20px 44px}
+}
+@media(max-width:640px){
+  .container{padding:36px 16px 20px}
+  .card{padding:22px 20px}
+  .btn{width:100%}
+}
+@media(max-width:380px){
+  .brand{font-size:1.05rem}
+  .card{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Nitesh <span>Blog</span></a>
+    <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu">
+    <label class="menu-btn" for="menu-toggle" aria-hidden="true">&#9776; Menu</label>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="10-free-ai-tools.html">AI Tools</a></li>
+      <li><a href="useful-websites.html">Useful Websites</a></li>
+      <li><a href="windows-11-tricks.html">Windows 11</a></li>
+      <li><a href="xlookup-guide.html">XLOOKUP Guide</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<header class="page-header">
+  <h1>Claude Explore: Find and Reuse AI Tools Your Coworkers Already Built</h1>
+  <p>Anthropic's New Explore Page Turns Claude Artifacts Into a Shared Library — Beta Launched 9 December 2026</p>
+</header>
+
+<div class="container">
+<p>Anthropic launched Claude Explore on 9 December 2026, a new page in Claude that solves a very ordinary workplace problem: somebody on another team already built the dashboard, calculator or task tracker you are about to build from scratch. Explore lets you find artifacts your coworkers shared, use them as they are, or choose “Make your own” to get a private copy and adapt it. There is also a public page anyone can browse. Here is how it works and how to use it.</p>
+
+<figure>
+<img class="post-img" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="A team of coworkers collaborating around a table with laptops" loading="lazy">
+<figcaption class="img-caption">Claude Explore turns one person's Claude creation into a tool the whole team can find and reuse.</figcaption>
+</figure>
+
+<section class="card">
+<h2>1. What Are Claude Artifacts?</h2>
+<p>An artifact is something you make by describing it to Claude — a dashboard, a pricing calculator, a small app, a document or a tracker. Artifacts can use live data, let you ask Claude questions inside them, and can even be installed as apps on Mac and Windows. Anthropic introduced artifacts in 2024, and since then people have made millions of them — Klaviyo's teams alone have made more than 7,000 this year, including dashboards for tracking Black Friday and Cyber Monday metrics, internal calculators and playbooks for handling customer escalations.</p>
+</section>
+<section class="card">
+<h2>2. Your Company's Explore Page</h2>
+<p>Companies on Claude's Team and Enterprise plans now get their own Explore page. Select Explore in the sidebar to open it. It only shows artifacts you can already open — nothing private leaks to people who should not see it. When you publish an artifact, turn on “Show on Explore” to make it discoverable to others in your organisation, and admins can feature the most useful ones at the top, like the tools new hires should see first. Explore is on by default for Team plans; Enterprise owners have to switch it on.</p>
+</section>
+<section class="card">
+<h2>3. The Public Explore Page</h2>
+<p>Anyone can browse the public Explore page at claude.ai/explore without logging in. Anthropic curated it like a small exhibition, starting with work from its own people and a few invited creators. Two examples to try first: a card your whole team can sign, by Felix Rieseberg at Anthropic, and Kudos Garden by creator Kevin Ngo, which plants flowers on a teammate's plot whenever they get a shout-out in Slack. The public page is not available in the EU or UK.</p>
+</section>
+<section class="card">
+<h2>4. Make Your Own: Remix Instead of Rebuilding</h2>
+<p>The point of Explore is reuse. Find an artifact close to what you need, choose “Make your own”, and you get a private copy to change — for example, a task tracker with different stages or approvals. Copies from the public page do not include saved data, but copies made inside a company can include the original's files and any saved data you can see, so check what is in there before you share it further. Anthropic notes it has not verified everything these artifacts do, so check what an artifact can access first.</p>
+</section>
+<section class="card">
+<h2>5. Who Can Use It — and the Limits</h2>
+<p>Explore is in beta on web and desktop, available worldwide except the EU and UK for the public page. It is not available in Claude's mobile app, and not yet for HIPAA-ready organisations. On the Ultra plan you can also claim a username and make your profile public in supported regions. The launch follows last month's update that lets Claude artifacts become standalone Mac apps, and the recent Apple Watch app release — Anthropic is clearly turning artifacts into a platform, not just a feature.</p>
+</section>
+
+<section class="card steps">
+<h2>How to Use Claude Explore — Step by Step</h2>
+<ol>
+<li><strong>Open Claude on the web or desktop</strong> and look for Explore in the sidebar (beta — if you do not see it yet, check again soon).</li><li><strong>Browse your company's Explore page</strong> if you are on a Team or Enterprise plan, and search for the tool you need before building a new one.</li><li><strong>Try the public page</strong> at claude.ai/explore — no login needed — and open the team signing card or Kudos Garden to see what artifacts can do.</li><li><strong>Choose “Make your own”</strong> on anything close to your need, then tell Claude what is different for your team.</li><li><strong>Share your own work:</strong> when you publish a useful artifact, turn on “Show on Explore” so coworkers can find it.</li><li><strong>Ask an admin to feature it</strong> if your artifact is something the whole company should use, such as an onboarding checklist or a common calculator.</li>
+</ol>
+<p>Explore is in beta on web and desktop only — not on mobile. The public page is not available in the EU or UK, and Enterprise admins must turn the feature on.</p>
+</section>
+
+<div class="card download-box">
+<h2>Browse the Public Claude Explore Page</h2>
+<p>Explore is a feature inside Claude, not a download. Browse the public Explore page below — no login needed — or open Claude and find Explore in the sidebar.</p>
+<a href="https://claude.ai/explore" class="btn" target="_blank" rel="noopener">Download from the official site &rarr;</a>
+</div>
+
+<h2>Final Thoughts</h2>
+<p>Explore is a small feature with a big idea: the best AI tool in your company may already exist, built by a coworker. Before you ask Claude to build another dashboard or tracker, check Explore first — and when you make something useful, share it so the next person does not start from zero.</p>
+
+<a href="index.html" class="btn">&larr; Back to Home</a>
+</div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Nitesh Blog | Technology Made Simple &amp; Useful</p>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="10-free-ai-tools.html">AI Tools</a>
+    <a href="useful-websites.html">Useful Websites</a>
+    <a href="windows-11-tricks.html">Windows 11</a>
+    <a href="xlookup-guide.html">XLOOKUP Guide</a>
+  </nav>
+</footer>
+</body>
+</html>

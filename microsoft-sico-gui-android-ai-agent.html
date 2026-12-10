@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microsoft Sico-GUI: A Free AI That Operates Your Android Phone for You | Nitesh Blog</title>
+<meta name="description" content="Microsoft released Sico-GUI on 4 December 2026: four open, MIT-licensed AI models that operate Android apps by looking at screenshots and tapping, typing and scrolling.">
+<meta property="og:title" content="Microsoft Sico-GUI: A Free AI That Operates Your Android Phone for You | Nitesh Blog">
+<meta property="og:description" content="Microsoft released Sico-GUI on 4 December 2026: four open, MIT-licensed AI models that operate Android apps by looking at screenshots and tapping, typing and scrolling.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blog.nitesh.cc/microsoft-sico-gui-android-ai-agent.html">
+<meta property="og:image" content="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1200&amp;q=80&amp;auto=format&amp;fit=crop">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0f172a; --surface:#16213a; --surface-2:#1e293b;
+  --border:rgba(148,163,184,.18); --text:#f1f5f9; --muted:#cbd5e1; --muted-2:#94a3b8;
+  --accent:#60a5fa; --accent-2:#a78bfa; --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;position:relative}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.menu-btn{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:#fff;font:600 .95rem 'Poppins',sans-serif;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:rgba(96,165,250,.14);color:#fff}
+.page-header{text-align:center;padding:64px 20px 56px;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.page-header h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.2;letter-spacing:-.01em;color:#fff;max-width:860px;margin:0 auto 12px}
+.page-header p{font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.6;color:#dbeafe;max-width:720px;margin:auto}
+.container{max-width:900px;margin:auto;padding:44px 20px 24px}
+.container>p{color:var(--muted);margin-bottom:20px}
+.card{background:var(--surface-2);border:1px solid var(--border);padding:26px;border-radius:15px;margin:20px 0;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.45)}
+.card h2{color:var(--accent);font-size:1.25rem;line-height:1.4;margin-bottom:8px}
+.card p{color:var(--muted)}
+.card strong{color:#e2e8f0}
+.post-img{width:100%;height:auto;border-radius:15px;border:1px solid var(--border);margin:20px 0 8px;display:block}
+.img-caption{color:var(--muted-2);font-size:.9rem;text-align:center;margin-bottom:8px}
+.steps ol{color:var(--muted);margin:4px 0 8px 22px}
+.steps ol li{margin-bottom:10px}
+.steps ol li strong{color:#e2e8f0}
+.download-box{text-align:center}
+.container>h2{color:#fff;font-size:clamp(1.4rem,3.5vw,1.7rem);line-height:1.3;margin:36px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;text-decoration:none;border-radius:12px;font-weight:600;font-size:1rem;margin-top:20px;transition:filter .2s ease}
+.btn:hover{filter:brightness(1.1)}
+footer{text-align:center;padding:32px 20px;margin-top:44px;border-top:1px solid #334155;color:var(--muted-2);font-size:.95rem}
+footer nav{margin-top:12px}
+footer nav a{color:var(--muted);text-decoration:none;margin:0 8px;display:inline-block;padding:6px 4px}
+footer nav a:hover{color:#fff}
+@media(max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0f172a;border-bottom:1px solid var(--border);padding:8px 12px 12px}
+  .nav-links li{display:block}
+  .nav-links a{display:flex;width:100%}
+  .menu-toggle:checked ~ .nav-links{display:flex}
+  .page-header{padding:52px 20px 44px}
+}
+@media(max-width:640px){
+  .container{padding:36px 16px 20px}
+  .card{padding:22px 20px}
+  .btn{width:100%}
+}
+@media(max-width:380px){
+  .brand{font-size:1.05rem}
+  .card{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Nitesh <span>Blog</span></a>
+    <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu">
+    <label class="menu-btn" for="menu-toggle" aria-hidden="true">&#9776; Menu</label>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="10-free-ai-tools.html">AI Tools</a></li>
+      <li><a href="useful-websites.html">Useful Websites</a></li>
+      <li><a href="windows-11-tricks.html">Windows 11</a></li>
+      <li><a href="xlookup-guide.html">XLOOKUP Guide</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<header class="page-header">
+  <h1>Microsoft Sico-GUI: A Free AI That Operates Your Android Phone for You</h1>
+  <p>Four Open Models From 0.8B to 9B That See Your Screen and Tap, Type and Scroll — MIT Licensed</p>
+</header>
+
+<div class="container">
+<p>Microsoft released Sico-GUI on 4 December 2026, a family of four AI models that can look at an Android phone screen and decide where to tap, what to type and when to scroll — all running locally, with no cloud service in the loop. The models come in four sizes (0.8B, 2B, 4B and 9B parameters), are built on Alibaba's Qwen3.5, and are released under the MIT licence, so anyone can download and use them. Here is what Sico-GUI does, how well it works, and how to try it safely.</p>
+
+<figure>
+<img class="post-img" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="A hand holding a smartphone showing an app screen" loading="lazy">
+<figcaption class="img-caption">Sico-GUI looks at your Android screen and decides the next tap, type or scroll — locally, on your own hardware.</figcaption>
+</figure>
+
+<section class="card">
+<h2>1. What Is Sico-GUI?</h2>
+<p>Sico-GUI is a multimodal GUI agent for Android from Microsoft's Sico project. You give it a task in plain language — for example, turn on Wi-Fi — and it receives the instruction, a screenshot of the phone and summaries of its previous steps. It then answers with one structured action: tap, type, scroll, navigate or answer. A separate harness carries the action out on the device or emulator using Android Debug Bridge (ADB), then sends the updated screen back so the model can decide the next step.</p>
+</section>
+<section class="card">
+<h2>2. Four Sizes, One Idea: Data-Model Co-Evolution</h2>
+<p>The family has four sizes: 0.8B, 2B, 4B and 9B parameters, each fine-tuned from the matching Qwen3.5 base model. Microsoft trained them with what it calls Data-Model Co-Evolution: each round, a stronger model explores apps and produces more example tasks, which enrich each app's State Machine Graph and yield more training data for the next round. Seven rounds of this loop produced the released models, trained between September and November 2026.</p>
+</section>
+<section class="card">
+<h2>3. How Well Does It Actually Work?</h2>
+<p>Microsoft tested the models on AndroidWorld, a benchmark of 116 tasks across 20 apps in an emulator. The 9B model completed 61.5% of tasks, up from 45.4% for its Qwen3.5 base model. The smaller models improved even more relative to their size: the 2B model jumped from 12.1% to 41.1%, and the tiny 0.8B model from 12.4% to 29.0%. That is real progress — but it also means even the best model fails nearly four in ten tasks, and Microsoft says it has not benchmarked behaviour on other apps or real devices.</p>
+</section>
+<section class="card">
+<h2>4. Local Means Private — But Not Automatic</h2>
+<p>Because the model runs on your own hardware, screenshots and prompts do not have to go to a cloud model service. But there is no Android app to install: the model only chooses the action, and you need a PC with Python 3.10 or newer, vLLM 0.24.0 and a GPU with enough memory to run the checkpoint. A PC can do the thinking while an Android emulator is the target — this is not a feature that runs on the phone itself. Microsoft also warns that instructions hidden in third-party content on screen could steer the agent toward an action you never asked for.</p>
+</section>
+<section class="card">
+<h2>5. What You Should Know Before Trying It</h2>
+<p>Treat Sico-GUI as a research preview, not a finished product. It can misread a screen or declare a task finished when it is not, and it is evaluated on one benchmark only. The sensible first step is an emulator or a spare device with no personal accounts or payment details, with someone watching and a quick way to stop it. The MIT licence and open weights make it a great learning tool for anyone interested in how phone-controlling AI agents are built.</p>
+</section>
+
+<section class="card steps">
+<h2>How to Try Microsoft Sico-GUI — Step by Step</h2>
+<ol>
+<li><strong>Start on an emulator or spare device</strong> with no personal accounts or payment details — never your daily phone first.</li><li><strong>Open the official model page</strong> using the link below (microsoft/Sico-GUI-9B on Hugging Face) and read the model card.</li><li><strong>Download the weights</strong> with: hf download microsoft/Sico-GUI-9B --local-dir Sico-GUI-9B (pick the 0.8B size if your GPU is small).</li><li><strong>Serve the model with vLLM:</strong> vllm serve microsoft/Sico-GUI-9B — this exposes an OpenAI-compatible endpoint on your PC.</li><li><strong>Set up the Sico-GUI harness</strong> from Microsoft's GitHub (linked from the model card) and connect your emulator or device with ADB.</li><li><strong>Give it a small, safe task first,</strong> such as turning Wi-Fi on or off, and watch every step before trying anything with your accounts.</li>
+</ol>
+<p>Sico-GUI needs a PC with Python 3.10+, vLLM 0.24.0 and a GPU with enough memory for the model size you choose. It is a research release — expect mistakes.</p>
+</section>
+
+<div class="card download-box">
+<h2>Download Sico-GUI From the Official Hugging Face Page</h2>
+<p>All four Sico-GUI models are free and MIT-licensed on Microsoft's official Hugging Face page below, with the quickstart, benchmarks and the GitHub harness link.</p>
+<a href="https://huggingface.co/microsoft/Sico-GUI-9B" class="btn" target="_blank" rel="noopener">Download from the official site &rarr;</a>
+</div>
+
+<h2>Final Thoughts</h2>
+<p>Sico-GUI is a glimpse of where phone AI is heading: small, open, local models that operate apps the way you do — by looking at the screen. It is not ready to run your daily phone yet, but as a free, open experiment it is one of the most interesting AI releases of December. Try the 0.8B model on an emulator and see for yourself how far a tiny model can get.</p>
+
+<a href="index.html" class="btn">&larr; Back to Home</a>
+</div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Nitesh Blog | Technology Made Simple &amp; Useful</p>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="10-free-ai-tools.html">AI Tools</a>
+    <a href="useful-websites.html">Useful Websites</a>
+    <a href="windows-11-tricks.html">Windows 11</a>
+    <a href="xlookup-guide.html">XLOOKUP Guide</a>
+  </nav>
+</footer>
+</body>
+</html>
