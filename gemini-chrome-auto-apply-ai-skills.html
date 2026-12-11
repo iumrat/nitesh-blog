@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gemini in Chrome Now Uses Your Saved AI Skills Automatically | Nitesh Blog</title>
+<meta name="description" content="Google announced on 10 December 2026 that Gemini in Chrome can now automatically apply your saved AI skills, build new skills through chat, and attach reference files — rolling out on Chrome desktop.">
+<meta property="og:title" content="Gemini in Chrome Now Uses Your Saved AI Skills Automatically | Nitesh Blog">
+<meta property="og:description" content="Google announced on 10 December 2026 that Gemini in Chrome can now automatically apply your saved AI skills, build new skills through chat, and attach reference files — rolling out on Chrome desktop.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blog.nitesh.cc/gemini-chrome-auto-apply-ai-skills.html">
+<meta property="og:image" content="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&amp;q=80&amp;auto=format&amp;fit=crop">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0f172a; --surface:#16213a; --surface-2:#1e293b;
+  --border:rgba(148,163,184,.18); --text:#f1f5f9; --muted:#cbd5e1; --muted-2:#94a3b8;
+  --accent:#60a5fa; --accent-2:#a78bfa; --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;position:relative}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.menu-btn{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:#fff;font:600 .95rem 'Poppins',sans-serif;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:rgba(96,165,250,.14);color:#fff}
+.page-header{text-align:center;padding:64px 20px 56px;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.page-header h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.2;letter-spacing:-.01em;color:#fff;max-width:860px;margin:0 auto 12px}
+.page-header p{font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.6;color:#dbeafe;max-width:720px;margin:auto}
+.container{max-width:900px;margin:auto;padding:44px 20px 24px}
+.container>p{color:var(--muted);margin-bottom:20px}
+.card{background:var(--surface-2);border:1px solid var(--border);padding:26px;border-radius:15px;margin:20px 0;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.45)}
+.card h2{color:var(--accent);font-size:1.25rem;line-height:1.4;margin-bottom:8px}
+.card p{color:var(--muted)}
+.card strong{color:#e2e8f0}
+.post-img{width:100%;height:auto;border-radius:15px;border:1px solid var(--border);margin:20px 0 8px;display:block}
+.img-caption{color:var(--muted-2);font-size:.9rem;text-align:center;margin-bottom:8px}
+.steps ol{color:var(--muted);margin:4px 0 8px 22px}
+.steps ol li{margin-bottom:10px}
+.steps ol li strong{color:#e2e8f0}
+.download-box{text-align:center}
+.container>h2{color:#fff;font-size:clamp(1.4rem,3.5vw,1.7rem);line-height:1.3;margin:36px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;text-decoration:none;border-radius:12px;font-weight:600;font-size:1rem;margin-top:20px;transition:filter .2s ease}
+.btn:hover{filter:brightness(1.1)}
+footer{text-align:center;padding:32px 20px;margin-top:44px;border-top:1px solid #334155;color:var(--muted-2);font-size:.95rem}
+footer nav{margin-top:12px}
+footer nav a{color:var(--muted);text-decoration:none;margin:0 8px;display:inline-block;padding:6px 4px}
+footer nav a:hover{color:#fff}
+@media(max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0f172a;border-bottom:1px solid var(--border);padding:8px 12px 12px}
+  .nav-links li{display:block}
+  .nav-links a{display:flex;width:100%}
+  .menu-toggle:checked ~ .nav-links{display:flex}
+  .page-header{padding:52px 20px 44px}
+}
+@media(max-width:640px){
+  .container{padding:36px 16px 20px}
+  .card{padding:22px 20px}
+  .btn{width:100%}
+}
+@media(max-width:380px){
+  .brand{font-size:1.05rem}
+  .card{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Nitesh <span>Blog</span></a>
+    <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu">
+    <label class="menu-btn" for="menu-toggle" aria-hidden="true">&#9776; Menu</label>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="10-free-ai-tools.html">AI Tools</a></li>
+      <li><a href="useful-websites.html">Useful Websites</a></li>
+      <li><a href="windows-11-tricks.html">Windows 11</a></li>
+      <li><a href="xlookup-guide.html">XLOOKUP Guide</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<header class="page-header">
+  <h1>Gemini in Chrome Now Uses Your Saved AI Skills Automatically</h1>
+  <p>Google's 10 December 2026 update lets Gemini apply your skills, build new ones by chat, and attach reference files</p>
+</header>
+
+<div class="container">
+<p>Google announced on 10 December 2026 that Gemini in Chrome can now automatically apply your saved AI skills. Skills are reusable sets of instructions that teach Gemini to do a specific task the same way every time — drafting in your writing style, checking work against your checklist, or flagging recipes that break your family's food rules. Until now you had to trigger a skill yourself; now Gemini can spot when one fits and use it on its own. Here is what changed and how to set up your first skill.</p>
+
+<figure>
+<img class="post-img" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="A laptop showing charts and analytics on screen" loading="lazy">
+<figcaption class="img-caption">Skills are reusable instruction sets that teach Gemini in Chrome to do a repeat task your way.</figcaption>
+</figure>
+
+<section class="card">
+<h2>1. What Are Skills in Gemini in Chrome?</h2>
+<p>A skill is a saved, reusable workflow that lives in the browser's Gemini panel. Instead of retyping the same long instructions every time — “draft this email in my style, keep it under 100 words, use my sign-off” — you save them once as a skill and reuse them. Google's example: save a skill built from your writing samples, and the next time you ask Gemini to draft an email, it sounds like you without you having to ask.</p>
+</section>
+<section class="card">
+<h2>2. What the December Update Adds</h2>
+<p>Three things arrive together. First, automatic use: Gemini applies a relevant saved skill when it fits the page you are viewing and what you asked for — whether you built the skill, imported it, or took it from Chrome's library. Second, chat-based creation: describe the task in plain language and Gemini builds the skill, asking clarifying questions. Third, reference files: a skill can now carry attached documents, such as a style guide, checklist or template, in PDF, CSV, TXT, HTML or Markdown.</p>
+</section>
+<section class="card">
+<h2>3. How Automatic Skills Work — and Their Limits</h2>
+<p>Gemini uses at most one skill per request, and decides from the skill's name and description whether it fits. A label in the side panel shows which skill is running while the response is generated. You can turn automatic use on or off for each skill individually, and you can still run any skill yourself by typing a forward slash (/) or clicking the plus sign (+) in Gemini in Chrome. Gemini still asks for confirmation before sensitive actions, such as sending an email or adding a calendar event.</p>
+</section>
+<section class="card">
+<h2>4. Safety Checks Before a Skill Is Saved</h2>
+<p>Before a skill is saved, Google scans it with VirusTotal for malicious behaviour such as prompt injection, and checks for links to known malware, malicious domains or phishing sites. Chrome supports up to 100 active skills at a time, and skill packages cannot contain executable script files such as JavaScript or Python — they hold instructions and reference files only. Skills can be imported and downloaded in the open SKILL.md format to use across compatible tools.</p>
+</section>
+<section class="card">
+<h2>5. Who Gets It and How to Find It</h2>
+<p>The updates are rolling out on Chrome desktop in all regions and languages where Gemini in Chrome is available. To get started, open Gemini in Chrome and ask it to help you create a skill, or go to Chrome's three-dot menu and select Extensions and skills, then Manage skills. There you can customise ready-made skills from Chrome's library or import your own.</p>
+</section>
+
+<section class="card steps">
+<h2>How to Try It — Step by Step</h2>
+<ol>
+<li><strong>Open Gemini in Chrome</strong> on your desktop and click the Gemini panel.</li>
+<li><strong>Ask Gemini to build a skill:</strong> describe the repeat task in plain words, for example: “Check my drafts against my brand checklist before I send them.”</li>
+<li><strong>Answer its clarifying questions</strong> until the skill does what you want, then save it.</li>
+<li><strong>Attach a reference file</strong> if the task needs one — a style guide PDF, a checklist, or an email template.</li>
+<li><strong>Turn automatic use on or off</strong> for that skill under Chrome's three-dot menu &gt; Extensions and skills &gt; Manage skills.</li>
+<li><strong>Test it once:</strong> open a page where the skill should apply and ask Gemini to do the task — a label shows which skill is running.</li>
+</ol>
+<p>Gemini in Chrome skills roll out on Chrome desktop in all regions and languages where Gemini in Chrome is available. Automatic use can be switched off per skill, and Gemini still asks before sensitive actions like sending email.</p>
+</section>
+
+<div class="card download-box">
+<h2>Read Google's Official Announcement</h2>
+<p>Google explained the new skills update — automatic use, chat-based creation and reference files — on its official blog. Read the full announcement below, then try it in Gemini in Chrome.</p>
+<a href="https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/" class="btn" target="_blank" rel="noopener">Read the official announcement &rarr;</a>
+</div>
+
+<h2>Final Thoughts</h2>
+<p>Saved skills are the difference between a chatbot you prompt and an assistant that knows how you work — and now Chrome's Gemini can apply them without being asked. Build one skill for your most repeated task this week, such as drafting emails or checking documents, and let it save you the retyping.</p>
+
+<a href="index.html" class="btn">&larr; Back to Home</a>
+</div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Nitesh Blog | Technology Made Simple &amp; Useful</p>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="10-free-ai-tools.html">AI Tools</a>
+    <a href="useful-websites.html">Useful Websites</a>
+    <a href="windows-11-tricks.html">Windows 11</a>
+    <a href="xlookup-guide.html">XLOOKUP Guide</a>
+  </nav>
+</footer>
+</body>
+</html>
