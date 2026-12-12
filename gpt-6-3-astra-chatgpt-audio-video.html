@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>GPT-6.3 Astra Is Here: ChatGPT Now Understands Sound and Video Directly | Nitesh Blog</title><meta name="description" content="OpenAI launched GPT-6.3 Astra on 11 December 2026: it perceives motion and sound directly, works for over a day in persistent mode, and gives Plus, Pro and Business users 3x more usage."><meta property="og:title" content="GPT-6.3 Astra Is Here: ChatGPT Now Understands Sound and Video Directly | Nitesh Blog"><meta property="og:description" content="OpenAI launched GPT-6.3 Astra on 11 December 2026: it perceives motion and sound directly, works for over a day in persistent mode, and gives Plus, Pro and Business users 3x more usage."><meta property="og:type" content="article"><meta property="og:url" content="https://blog.nitesh.cc/gpt-6-3-astra-chatgpt-audio-video.html"><meta property="og:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&amp;q=80&amp;auto=format&amp;fit=crop"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{
+  --bg:#0b1220; --bg2:#0f172a; --surface:#16213a; --surface-2:#1e293b;
+  --border:rgba(148,163,184,.18); --text:#f1f5f9; --muted:#cbd5e1; --muted-2:#94a3b8;
+  --accent:#60a5fa; --accent-2:#a78bfa; --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;position:relative}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.menu-btn{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:#fff;font:600 .95rem 'Poppins',sans-serif;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:rgba(96,165,250,.14);color:#fff}
+.page-header{text-align:center;padding:64px 20px 56px;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.page-header h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.2;letter-spacing:-.01em;color:#fff;max-width:860px;margin:0 auto 12px}
+.page-header p{font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.6;color:#dbeafe;max-width:720px;margin:auto}
+.container{max-width:900px;margin:auto;padding:44px 20px 24px}
+.container>p{color:var(--muted);margin-bottom:20px}
+.card{background:var(--surface-2);border:1px solid var(--border);padding:26px;border-radius:15px;margin:20px 0;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.45)}
+.card h2{color:var(--accent);font-size:1.25rem;line-height:1.4;margin-bottom:8px}
+.card p{color:var(--muted)}
+.card strong{color:#e2e8f0}
+.post-img{width:100%;height:auto;border-radius:15px;border:1px solid var(--border);margin:20px 0 8px;display:block}
+.img-caption{color:var(--muted-2);font-size:.9rem;text-align:center;margin-bottom:8px}
+.steps ol{color:var(--muted);margin:4px 0 8px 22px}
+.steps ol li{margin-bottom:10px}
+.steps ol li strong{color:#e2e8f0}
+.download-box{text-align:center}
+.container>h2{color:#fff;font-size:clamp(1.4rem,3.5vw,1.7rem);line-height:1.3;margin:36px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;text-decoration:none;border-radius:12px;font-weight:600;font-size:1rem;margin-top:20px;transition:filter .2s ease}
+.btn:hover{filter:brightness(1.1)}
+footer{text-align:center;padding:32px 20px;margin-top:44px;border-top:1px solid #334155;color:var(--muted-2);font-size:.95rem}
+footer nav{margin-top:12px}
+footer nav a{color:var(--muted);text-decoration:none;margin:0 8px;display:inline-block;padding:6px 4px}
+footer nav a:hover{color:#fff}
+@media(max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0f172a;border-bottom:1px solid var(--border);padding:8px 12px 12px}
+  .nav-links li{display:block}
+  .nav-links a{display:flex;width:100%}
+  .menu-toggle:checked ~ .nav-links{display:flex}
+  .page-header{padding:52px 20px 44px}
+}
+@media(max-width:640px){
+  .container{padding:36px 16px 20px}
+  .card{padding:22px 20px}
+  .btn{width:100%}
+}
+@media(max-width:380px){
+  .brand{font-size:1.05rem}
+  .card{padding:20px 16px}
+}
+</style></head><body><header class="site-nav"><div class="nav-inner"><a class="brand" href="index.html">Nitesh <span>Blog</span></a><input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu"><label class="menu-btn" for="menu-toggle" aria-hidden="true">&#9776; Menu</label><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="10-free-ai-tools.html">AI Tools</a></li><li><a href="useful-websites.html">Useful Websites</a></li><li><a href="windows-11-tricks.html">Windows 11</a></li><li><a href="xlookup-guide.html">XLOOKUP Guide</a></li></ul></div></header><main><header class="page-header"><h1>GPT-6.3 Astra Is Here: ChatGPT Now Understands Sound and Video Directly</h1><p>OpenAI&#x27;s new flagship rolled out on 11 December 2026 with 3x usage for Plus, Pro and Business</p></header><div class="container"><p>OpenAI released GPT-6.3 Astra on 11 December 2026, calling it its new flagship model for your hardest work. The big change is not just speed: for the first time, an Astra model can perceive motion and sound directly, instead of relying only on transcripts or still frames. It is rolling out in ChatGPT and Codex for Plus, Pro, Business, Edu and Enterprise users, and developers can use it in the API as gpt-6.3-astra.</p><figure><img class="post-img" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Colourful abstract artwork representing an artificial intelligence model" loading="lazy"><figcaption class="img-caption">GPT-6.3 Astra is OpenAI&#x27;s new flagship model for coding, visual design and professional work.</figcaption></figure><section class="card"><h2>1. What Is New in GPT-6.3 Astra?</h2><p>OpenAI says Astra is stronger at coding, visual design and professional work, communicates more clearly, and better understands what you mean. Because it can hear audio and watch motion together, it can pick up details a transcript misses — tone changes, background sounds, or how an action unfolds on screen. OpenAI also says it follows a project&#x27;s existing code and testing conventions better than before.</p></section><section class="card"><h2>2. Persistent Mode: Work That Runs for Over a Day</h2><p>In Codex and the Responses API, a new persistent mode lets a single request keep working for hours — sometimes more than a day — revisiting its assumptions and using each attempt to improve the next. That is aimed at hard, long tasks like building a full website or game, converting software between languages, or grinding through a difficult problem without you babysitting every step.</p></section><section class="card"><h2>3. Price and Usage Limits</h2><p>Good news for subscribers: Plus, Pro and Business users get three times the Astra usage compared with GPT-6.2 Astra, at no extra cost. Developer API pricing is unchanged at $8 per million input tokens, $0.40 per million cached input tokens and $40 per million output tokens, and OpenAI says API serving is 25% faster in standard and fast modes.</p></section><section class="card steps"><h2>Step-by-Step: How to Use It</h2><ol><li>Open ChatGPT on the web or in the app and sign in with a Plus, Pro, Business, Edu or Enterprise account.</li><li>Open the model picker and select GPT-6.3 Astra — if you do not see it yet, the rollout is staged, so check again later.</li><li>Try a task that uses its new senses: upload a short video or audio clip and ask what happens, including sounds and motion.</li><li>For coding, open Codex, choose GPT-6.3 Astra, and give it a complete task with your project&#x27;s conventions — then review its work before merging.</li></ol></section><section class="card download-box"><h2>Official Link</h2><p>There is no separate download — GPT-6.3 Astra runs inside ChatGPT and Codex. The link above is OpenAI&#x27;s official announcement page.</p><a class="btn" href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">Read OpenAI&#x27;s official announcement</a></section><p><a href="index.html">&larr; Back to all articles</a></p></div></main><footer><p>&copy; 2026 Nitesh Blog — Tech tricks, AI tools and productivity hacks.</p><nav><a href="index.html">Home</a><a href="10-free-ai-tools.html">AI Tools</a><a href="useful-websites.html">Useful Websites</a><a href="windows-11-tricks.html">Windows 11</a><a href="xlookup-guide.html">XLOOKUP Guide</a></nav></footer></body></html>
