@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://blog.nitesh.cc/</loc><lastmod>2026-12-14</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://blog.nitesh.cc/</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://blog.nitesh.cc/10-free-ai-tools.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://blog.nitesh.cc/useful-websites.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://blog.nitesh.cc/windows-11-tricks.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -45,4 +45,9 @@
   <url><loc>https://blog.nitesh.cc/nvidia-nanolize-rewrite-codebase-smaller.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://blog.nitesh.cc/excel-copilot-record-a-skill.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://blog.nitesh.cc/windows-11-new-run-dialog-enable.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blog.nitesh.cc/openai-skydive-chatgpt-mac-voice-control.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blog.nitesh.cc/google-gemini-agent-shopping-calling-errands.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blog.nitesh.cc/deepseek-v4-1-flash-1214-open-weights.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blog.nitesh.cc/claude-home-screen-widgets-beta.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blog.nitesh.cc/windows-11-new-search-winui-enable.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
