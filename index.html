@@ -86,8 +86,11 @@ footer nav a:hover{color:#fff}
   .featured{padding:24px 18px}
 }
 </style>
+
+<link rel="stylesheet" href="signal.css">
+<script src="signal.js" defer></script>
 </head>
-<body>
+<body class="signal-home">
 <header class="site-nav">
   <div class="nav-inner">
     <a class="brand" href="index.html">Nitesh <span>Blog</span></a>
@@ -107,8 +110,20 @@ footer nav a:hover{color:#fff}
 <section class="hero">
   <div class="hero-content">
     <p class="hero-eyebrow">Tech Tricks &bull; AI Tools &bull; Excel Tips &bull; Productivity Hacks</p>
-    <h1>Nitesh Blog</h1>
+    <h1>Nitesh <span>Blog</span></h1>
     <p>Practical tech guides, free AI tools and productivity hacks — technology made simple and useful.</p>
+    <div class="signal-cta">
+      <a class="btn" href="#latest">Explore articles ↓</a>
+      <a class="btn signal-alt" href="https://nitesh.cc/">Portfolio ↗</a>
+    </div>
+  </div>
+  <div class="signal-orbit" aria-hidden="true">
+    <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.25">
+      <path d="M80 12 137 46v68l-57 34-57-34V46Z M80 12v68m57-34L80 80m57 34L80 80m0 68V80m-57 34 57-34M23 46l57 34" opacity=".68"/>
+      <path d="m80 36 37 22v44l-37 22-37-22V58Z M43 58l37 22 37-22m-37 66V80" />
+      <circle cx="80" cy="80" r="5" fill="currentColor"/>
+      <circle cx="137" cy="46" r="3" fill="currentColor"/><circle cx="23" cy="114" r="3" fill="currentColor"/>
+    </svg>
   </div>
 </section>
 
@@ -125,7 +140,13 @@ footer nav a:hover{color:#fff}
     <a href="xlookup-guide.html" class="btn">Read Full Guide</a>
   </section>
 
-  <h2 class="section-title">Latest Articles</h2>
+  <h2 class="section-title" id="latest">Latest articles</h2>
+  <p class="signal-deck">AI tools, Excel walkthroughs, Windows tips and practical tech.</p>
+  <div class="signal-search" role="search" aria-label="Find an article" hidden>
+    <label for="article-search">Search articles</label>
+    <input type="search" id="article-search" placeholder="Try Excel, Windows or ChatGPT…" autocomplete="off">
+    <p role="status"></p>
+  </div>
   <div class="grid">
     <article class="card">
       <h3>Mistral 5 Flash and Nano: Open AI Models With 1M Context, Nano Runs on One GPU</h3>
