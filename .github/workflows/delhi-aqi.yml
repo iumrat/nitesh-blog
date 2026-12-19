@@ -1,0 +1,60 @@
+name: Refresh Delhi AQI
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/delhi-aqi.yml']
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: delhi-aqi-refresh
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Read Delhi's public National AQI feed
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, pathlib, urllib.parse, urllib.request
+          from zoneinfo import ZoneInfo
+          utc = datetime.timezone.utc
+          now = datetime.datetime.now(utc)
+          at = (now - datetime.timedelta(minutes=1)).astimezone(ZoneInfo('Asia/Kolkata')).strftime('%Y-%m-%dT%H:%M:%S')
+          url = 'https://aqi.delhi.gov.in/api/v1/aqi-analytics/public/live-aqi-at?' + urllib.parse.urlencode({'at': at})
+          req = urllib.request.Request(url, headers={'Accept': 'application/json', 'User-Agent': 'NiteshBlog-DelhiAQI/1.0'})
+          with urllib.request.urlopen(req, timeout=20) as response:
+              result = json.load(response)
+          if result.get('success') is not True:
+              raise ValueError('Delhi portal did not report success')
+          data = result['data']
+          n = data['delhi']['current_aqi']
+          when = datetime.datetime.fromisoformat(data['last_updated'].replace('Z', '+00:00'))
+          if type(n) not in (int, float) or not 0 <= n <= 500 or when.tzinfo is None:
+              raise ValueError('Invalid reading')
+          age = (now - when).total_seconds()
+          if not -300 <= age <= 10800:
+              raise ValueError('Source reading is stale or dated in the future')
+          reading = {'city': 'Delhi', 'scale': 'India National AQI', 'aqi': round(n), 'observed_at': when.astimezone(utc).isoformat()}
+          (pathlib.Path(os.environ['RUNNER_TEMP']) / 'delhi-aqi.json').write_text(json.dumps(reading, sort_keys=True) + chr(10))
+          PY
+      - name: Publish only changed data to an isolated branch
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code --heads origin refs/heads/live-delhi-aqi >/dev/null; then
+            git fetch --depth=1 origin refs/heads/live-delhi-aqi
+            git switch -c live-delhi-aqi FETCH_HEAD
+          else
+            git switch --orphan live-delhi-aqi
+          fi
+          cp "$RUNNER_TEMP/delhi-aqi.json" delhi-aqi.json
+          git add delhi-aqi.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Update Delhi National AQI reading'
+          git push origin HEAD:refs/heads/live-delhi-aqi
