@@ -89,11 +89,24 @@ footer nav a:hover{color:#fff}
 
 <link rel="stylesheet" href="signal.css?v=arc-reactor">
 <script src="signal.js" defer></script>
+<style>
+.signal-home .brand:before{flex-basis:1.65rem;width:1.65rem;height:1.65rem;margin-right:.22rem;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%2216%22%20fill%3D%22%23061421%22%20stroke%3D%22%2388eeff%22%20stroke-width%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%2213.5%22%20fill%3D%22none%22%20stroke%3D%22%2354d7f4%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%224%202.1%22%2F%3E%3Cpath%20d%3D%22M18%207.8%2027.2%2023.7H8.8Z%22%20fill%3D%22%231d6f8d%22%20stroke%3D%22%23d8fdff%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M18%2012.8%2023.2%2021.8H12.8Z%22%20fill%3D%22%23a5f9ff%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");filter:drop-shadow(0 0 3px #2ce5ff);animation-name:dashboard-reactor}
+@keyframes dashboard-reactor{50%{filter:drop-shadow(0 0 6px #34deff)}}
+.delhi-signal{display:grid;gap:1px;margin-left:auto;padding:4px 9px;border:1px solid #305970;border-radius:9px;background:linear-gradient(135deg,#11283a,#101929);box-shadow:inset 0 1px #82edff20;color:#d9f7ff;font:600 .72rem/1.25 var(--signal-type);white-space:nowrap;font-variant-numeric:tabular-nums}
+.delhi-signal>span{display:flex;align-items:center;gap:.35em}.delhi-signal b{color:#aff4ff}.delhi-signal small{font-size:.62rem;color:#b8cde0}.delhi-signal [data-aqi]{color:var(--aqi-color,#c0d4e6)}
+.delhi-signal .weather-glyph{font:inherit;color:#8fefff}.signal-attribution{margin-top:.65rem;font-size:.75rem}
+@media(max-width:420px){.signal-home .nav-inner{gap:6px;padding-inline:10px}.signal-home .menu-btn{padding:6px;min-width:56px;font-size:.78rem}.signal-home .brand{font-size:.99rem}.signal-home .brand:before{margin-right:.1rem}.delhi-signal{padding:4px 6px}}
+@media(max-width:350px){.delhi-signal .weather-glyph{display:none}.signal-home .brand:before{flex-basis:1.5rem;width:1.5rem;height:1.5rem}}
+</style>
 </head>
 <body class="signal-home">
 <header class="site-nav">
   <div class="nav-inner">
     <a class="brand" href="index.html">Nitesh <span>Blog</span></a>
+    <div class="delhi-signal" id="delhi-signal" aria-label="Delhi weather and air quality">
+      <span><span class="weather-glyph" aria-hidden="true">◈</span> Delhi <b data-temp title="Temperature unavailable">—</b></span>
+      <small>US AQI <b data-aqi title="Air quality unavailable">—</b></small>
+    </div>
     <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu">
     <label class="menu-btn" for="menu-toggle" aria-hidden="true">&#9776; Menu</label>
     <ul class="nav-links">
@@ -506,6 +519,50 @@ footer nav a:hover{color:#fff}
     <a href="windows-11-tricks.html">Windows 11</a>
     <a href="xlookup-guide.html">XLOOKUP Guide</a>
   </nav>
+  <p class="signal-attribution">Delhi data: <a href="https://open-meteo.com/">Open-Meteo</a> · Air quality modeled by <a href="https://atmosphere.copernicus.eu/">CAMS</a></p>
 </footer>
+<script>
+(() => {
+  const badge = document.getElementById('delhi-signal');
+  const temp = badge.querySelector('[data-temp]');
+  const aqi = badge.querySelector('[data-aqi]');
+  const glyph = badge.querySelector('.weather-glyph');
+  const params = 'latitude=28.61&longitude=77.21&timezone=Asia%2FKolkata&forecast_days=1&current=';
+  const period = 15 * 60 * 1000;
+  let lastAttempt = 0;
+  const tips = (condition, data) => condition + (typeof data.time === 'string' ? ' · Model update ' + data.time.replace('T',' ') + ' IST' : '');
+  const condition = (code, day) => code === 0 ? [day ? '☀' : '☾','Clear'] : code < 4 ? ['☁','Cloudy'] : code <= 48 ? ['≋','Fog'] : (code >= 71 && code <= 77 || code === 85 || code === 86) ? ['❄','Snow'] : code >= 95 ? ['ϟ','Thunderstorm'] : ['☂','Precipitation'];
+  async function update(url, field, key, render) {
+    try {
+      const res = await fetch(url, {signal: AbortSignal.timeout(9000), credentials:'omit', referrerPolicy:'no-referrer'});
+      if (!res.ok) throw new Error('Source unavailable');
+      const data = (await res.json()).current;
+      if (!Number.isFinite(data?.[key])) throw new Error('Missing value');
+      render(data);
+    } catch { field.textContent = '—'; field.title = 'Data currently unavailable'; if (field === aqi) field.style.removeProperty('--aqi-color'); if (field === temp) glyph.textContent = '◈'; }
+  }
+  function refresh() {
+    if (document.hidden || Date.now() - lastAttempt < period) return;
+    lastAttempt = Date.now();
+    update('https://api.open-meteo.com/v1/forecast?' + params + 'temperature_2m,weather_code,is_day', temp, 'temperature_2m', data => {
+      const entry = Number.isFinite(data.weather_code) ? condition(data.weather_code, data.is_day) : ['◈','Weather'];
+      glyph.textContent = entry[0];
+      temp.textContent = Math.round(data.temperature_2m) + '°C';
+      temp.title = tips(entry[1], data);
+    });
+    update('https://air-quality-api.open-meteo.com/v1/air-quality?' + params + 'us_aqi', aqi, 'us_aqi', data => {
+      const v = Math.round(data.us_aqi);
+      const bands = [[50,'Good','#8cf4bd'],[100,'Moderate','#ffdf85'],[150,'Unhealthy for sensitive groups','#ffc893'],[200,'Unhealthy','#ff9cab'],[300,'Very unhealthy','#e3b3ff'],[Infinity,'Hazardous','#ff9ca5']];
+      const band = bands.find(entry => v <= entry[0]);
+      aqi.textContent = String(v);
+      aqi.title = tips(band[1] + ' (US AQI; model estimate, not CPCB)', data);
+      aqi.style.setProperty('--aqi-color',band[2]);
+    });
+  }
+  refresh();
+  setInterval(refresh, period);
+  document.addEventListener('visibilitychange', refresh);
+})();
+</script>
 </body>
 </html>
