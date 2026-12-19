@@ -97,6 +97,10 @@ footer nav a:hover{color:#fff}
 .delhi-signal .weather-glyph{font:inherit;color:#8fefff}.signal-attribution{margin-top:.65rem;font-size:.75rem}
 @media(max-width:420px){.signal-home .nav-inner{gap:6px;padding-inline:10px}.signal-home .menu-btn{padding:6px;min-width:56px;font-size:.78rem}.signal-home .brand{font-size:.99rem}.signal-home .brand:before{margin-right:.1rem}.delhi-signal{padding:4px 6px}}
 @media(max-width:350px){.delhi-signal .weather-glyph{display:none}.signal-home .brand:before{flex-basis:1.5rem;width:1.5rem;height:1.5rem}}
+
+.signal-home .signal-orbit svg.hero-reactor{width:78%;height:auto;filter:drop-shadow(0 0 12px #52dfff88)}
+@media(max-width:570px){.signal-home .hero{display:block;padding-bottom:4.6rem}.signal-home .signal-orbit{position:relative;inset:auto;margin:1.7rem auto 0;width:min(69vw,15rem);translate:none;z-index:0;opacity:1}.signal-home .signal-orbit svg.hero-reactor{width:80%}}
+.delhi-signal .aqi-source{color:inherit;text-decoration:none}.delhi-signal .aqi-source:hover{text-decoration:underline}
 </style>
 </head>
 <body class="signal-home">
@@ -105,7 +109,7 @@ footer nav a:hover{color:#fff}
     <a class="brand" href="index.html">Nitesh <span>Blog</span></a>
     <div class="delhi-signal" id="delhi-signal" aria-label="Delhi weather and air quality">
       <span><span class="weather-glyph" aria-hidden="true">◈</span> Delhi <b data-temp title="Temperature unavailable">—</b></span>
-      <small>US AQI <b data-aqi title="Air quality unavailable">—</b></small>
+      <small><a class="aqi-source" href="https://aqi.delhi.gov.in/" aria-label="Delhi AQI on India’s National AQI scale">AQI (IN) <b data-aqi title="Air quality unavailable">—</b></a></small>
     </div>
     <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu">
     <label class="menu-btn" for="menu-toggle" aria-hidden="true">&#9776; Menu</label>
@@ -131,11 +135,24 @@ footer nav a:hover{color:#fff}
     </div>
   </div>
   <div class="signal-orbit" aria-hidden="true">
-    <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.25">
-      <path d="M80 12 137 46v68l-57 34-57-34V46Z M80 12v68m57-34L80 80m57 34L80 80m0 68V80m-57 34 57-34M23 46l57 34" opacity=".68"/>
-      <path d="m80 36 37 22v44l-37 22-37-22V58Z M43 58l37 22 37-22m-37 66V80" />
-      <circle cx="80" cy="80" r="5" fill="currentColor"/>
-      <circle cx="137" cy="46" r="3" fill="currentColor"/><circle cx="23" cy="114" r="3" fill="currentColor"/>
+    <svg class="hero-reactor" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="reactor-field"><stop stop-color="#377a92"/><stop offset=".57" stop-color="#0a2b40"/><stop offset="1" stop-color="#030b15"/></radialGradient>
+        <linearGradient id="reactor-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#daeaf1"/><stop offset=".25" stop-color="#547082"/><stop offset=".63" stop-color="#1d3041"/><stop offset="1" stop-color="#8eb5c4"/></linearGradient>
+        <radialGradient id="reactor-plasma"><stop stop-color="#f4feff"/><stop offset=".52" stop-color="#80f1ff"/><stop offset="1" stop-color="#30bddf"/></radialGradient>
+        <filter id="reactor-light" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="3.8" result="halo"/><feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <circle cx="120" cy="120" r="106" fill="#061523" stroke="#486676" stroke-width="3"/>
+      <circle cx="120" cy="120" r="97" fill="url(#reactor-metal)" stroke="#b9d5df" stroke-width="2"/>
+      <circle cx="120" cy="120" r="92" fill="url(#reactor-field)" stroke="#101f2c" stroke-width="4"/>
+      <circle cx="120" cy="120" r="80" fill="none" stroke="#1ec8e8" stroke-width="3" opacity=".75"/>
+      <g transform="rotate(0 120 120)"><path d="M111 26h18l4 10-8 9h-10l-8-9Z" fill="url(#reactor-metal)" stroke="#6ce8ff" stroke-width=".9"/><path d="M114 33h12" stroke="#affaff" stroke-width="2.4" stroke-linecap="round"/></g><g transform="rotate(30 120 120)"><path d="M111 26h18l4 10-8 9h-10l-8-9Z" fill="url(#reactor-metal)" stroke="#6ce8ff" stroke-width=".9"/><path d="M114 33h12" stroke="#affaff" stroke-width="2.4" stroke-linecap="round"/></g><g transform="rotate(60 120 120)"><path d="M111 26h18l4 10-8 9h-10l-8-9Z" fill="url(#reactor-metal)" stroke="#6ce8ff" stroke-width=".9"/><path d="M114 33h12" stroke="#affaff" stroke-width="2.4" stroke-linecap="round"/></g><g transform="rotate(90 120 120)"><path d="M111 26h18l4 10-8 9h-10l-8-9Z" fill="url(#reactor-metal)" stroke="#6ce8ff" stroke-width=".9"/><path d="M114 33h12" stroke="#affaff" stroke-width="2.4" stroke-linecap="round"/></g><g transform="rotate(120 120 120)"><path d="M111 26h18l4 10-8 9h-10l-8-9Z" fill="url(#reactor-metal)" stroke="#6ce8ff" stroke-width=".9"/><path d="M114 33h12" stroke="#affaff" stroke-width="2.4" stroke-linecap="round"/></g><g transform="rotate(150 120 120)"><path d="M111 26h18l4 10-8 9h-10l-8-9Z" fill="url(#reactor-metal)" stroke="#6ce8ff" stroke-width=".9"/><path d="M114 33h12" stroke="#affaff" stroke-width="2.4" stroke-linecap="round"/></g><g transform="rotate(180 120 120)"><path d="M111 26h18l4 10-8 9h-10l-8-9Z" fill="url(#reactor-metal)" stroke="#6ce8ff" stroke-width=".9"/><path d="M114 33h12" stroke="#affaff" stroke-width="2.4" stroke-linecap="round"/></g><g transform="rotate(210 120 120)"><path d="M111 26h18l4 10-8 9h-10l-8-9Z" fill="url(#reactor-metal)" stroke="#6ce8ff" stroke-width=".9"/><path d="M114 33h12" stroke="#affaff" stroke-width="2.4" stroke-linecap="round"/></g><g transform="rotate(240 120 120)"><path d="M111 26h18l4 10-8 9h-10l-8-9Z" fill="url(#reactor-metal)" stroke="#6ce8ff" stroke-width=".9"/><path d="M114 33h12" stroke="#affaff" stroke-width="2.4" stroke-linecap="round"/></g><g transform="rotate(270 120 120)"><path d="M111 26h18l4 10-8 9h-10l-8-9Z" fill="url(#reactor-metal)" stroke="#6ce8ff" stroke-width=".9"/><path d="M114 33h12" stroke="#affaff" stroke-width="2.4" stroke-linecap="round"/></g><g transform="rotate(300 120 120)"><path d="M111 26h18l4 10-8 9h-10l-8-9Z" fill="url(#reactor-metal)" stroke="#6ce8ff" stroke-width=".9"/><path d="M114 33h12" stroke="#affaff" stroke-width="2.4" stroke-linecap="round"/></g><g transform="rotate(330 120 120)"><path d="M111 26h18l4 10-8 9h-10l-8-9Z" fill="url(#reactor-metal)" stroke="#6ce8ff" stroke-width=".9"/><path d="M114 33h12" stroke="#affaff" stroke-width="2.4" stroke-linecap="round"/></g>
+      <circle cx="120" cy="120" r="67" fill="none" stroke="#acefff" stroke-width="1.5" stroke-dasharray="2 5" opacity=".8"/>
+      <circle cx="120" cy="120" r="60" fill="#071a2a" stroke="#6bcde4" stroke-width="2"/>
+      <path d="M120 66 169 150 159 158H81l-10-8Z" fill="url(#reactor-metal)" stroke="#9cb9c6" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M120 78 159 146H81Z" fill="#0c2e45" stroke="#9eefff" stroke-width="4" stroke-linejoin="round" filter="url(#reactor-light)"/>
+      <path d="M120 91 149 141H91Z" fill="url(#reactor-plasma)" stroke="#ecfeff" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M120 106 135 132h-30Z" fill="none" stroke="#e8feff" stroke-width="1.5" stroke-linejoin="round"/>
     </svg>
   </div>
 </section>
@@ -519,7 +536,7 @@ footer nav a:hover{color:#fff}
     <a href="windows-11-tricks.html">Windows 11</a>
     <a href="xlookup-guide.html">XLOOKUP Guide</a>
   </nav>
-  <p class="signal-attribution">Delhi data: <a href="https://open-meteo.com/">Open-Meteo</a> · Air quality modeled by <a href="https://atmosphere.copernicus.eu/">CAMS</a></p>
+  <p class="signal-attribution">Delhi data: <a href="https://open-meteo.com/">Open-Meteo</a> · National AQI: <a href="https://aqi.delhi.gov.in/">Delhi government</a></p>
 </footer>
 <script>
 (() => {
@@ -528,7 +545,7 @@ footer nav a:hover{color:#fff}
   const aqi = badge.querySelector('[data-aqi]');
   const glyph = badge.querySelector('.weather-glyph');
   const params = 'latitude=28.61&longitude=77.21&timezone=Asia%2FKolkata&forecast_days=1&current=';
-  const period = 15 * 60 * 1000;
+  const period = 10 * 60 * 1000;
   let lastAttempt = 0;
   const tips = (condition, data) => condition + (typeof data.time === 'string' ? ' · Model update ' + data.time.replace('T',' ') + ' IST' : '');
   const condition = (code, day) => code === 0 ? [day ? '☀' : '☾','Clear'] : code < 4 ? ['☁','Cloudy'] : code <= 48 ? ['≋','Fog'] : (code >= 71 && code <= 77 || code === 85 || code === 86) ? ['❄','Snow'] : code >= 95 ? ['ϟ','Thunderstorm'] : ['☂','Precipitation'];
@@ -541,6 +558,23 @@ footer nav a:hover{color:#fff}
       render(data);
     } catch { field.textContent = '—'; field.title = 'Data currently unavailable'; if (field === aqi) field.style.removeProperty('--aqi-color'); if (field === temp) glyph.textContent = '◈'; }
   }
+  async function refreshDelhiAqi() {
+    try {
+      const bucket = Math.floor(Date.now() / period);
+      const res = await fetch('https://raw.githubusercontent.com/iumrat/nitesh-blog/live-delhi-aqi/delhi-aqi.json?v=' + bucket, {signal:AbortSignal.timeout(9000), credentials:'omit', referrerPolicy:'no-referrer', cache:'no-cache'});
+      if (!res.ok) throw new Error('Delhi feed unavailable');
+      const d = await res.json();
+      const moment = Date.parse(d.observed_at);
+      const age = Date.now() - moment;
+      if (d.city !== 'Delhi' || d.scale !== 'India National AQI' || !Number.isInteger(d.aqi) || d.aqi < 0 || d.aqi > 500 || !Number.isFinite(moment) || age > 3 * 60 * 60 * 1000 || age < -300000) throw new Error('Invalid or stale Delhi reading');
+      const bands = [[50,'Good','#8cf4bd'],[100,'Satisfactory','#beee91'],[200,'Moderate','#ffde84'],[300,'Poor','#ffc293'],[400,'Very Poor','#ffa3ab'],[500,'Severe','#e3b3ff']];
+      const band = bands.find(entry => d.aqi <= entry[0]);
+      const seen = new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'}).format(moment);
+      aqi.textContent = String(d.aqi);
+      aqi.title = band[1] + ' · India National AQI · ' + seen + ' IST · Delhi government';
+      aqi.style.setProperty('--aqi-color',band[2]);
+    } catch {aqi.textContent='—';aqi.title='Fresh Delhi AQI unavailable; open the official source';aqi.style.removeProperty('--aqi-color');}
+  }
   function refresh() {
     if (document.hidden || Date.now() - lastAttempt < period) return;
     lastAttempt = Date.now();
@@ -550,14 +584,7 @@ footer nav a:hover{color:#fff}
       temp.textContent = Math.round(data.temperature_2m) + '°C';
       temp.title = tips(entry[1], data);
     });
-    update('https://air-quality-api.open-meteo.com/v1/air-quality?' + params + 'us_aqi', aqi, 'us_aqi', data => {
-      const v = Math.round(data.us_aqi);
-      const bands = [[50,'Good','#8cf4bd'],[100,'Moderate','#ffdf85'],[150,'Unhealthy for sensitive groups','#ffc893'],[200,'Unhealthy','#ff9cab'],[300,'Very unhealthy','#e3b3ff'],[Infinity,'Hazardous','#ff9ca5']];
-      const band = bands.find(entry => v <= entry[0]);
-      aqi.textContent = String(v);
-      aqi.title = tips(band[1] + ' (US AQI; model estimate, not CPCB)', data);
-      aqi.style.setProperty('--aqi-color',band[2]);
-    });
+    void refreshDelhiAqi();
   }
   refresh();
   setInterval(refresh, period);
