@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Meta Muse Glimmer 1.5: A 30B Open-Weight AI That Runs Offline on Your PC | Nitesh Blog</title><meta name="description" content="Meta released Muse Glimmer 1.5 on 18 December 2026: a 30B open-weight multimodal model under Apache 2.0 that runs offline on a 24-32GB consumer GPU or Mac, with text, image and video input."><meta property="og:title" content="Meta Muse Glimmer 1.5: A 30B Open-Weight AI That Runs Offline on Your PC | Nitesh Blog"><meta property="og:description" content="Meta released Muse Glimmer 1.5 on 18 December 2026: a 30B open-weight multimodal model under Apache 2.0 that runs offline on a 24-32GB consumer GPU or Mac, with text, image and video input."><meta property="og:type" content="article"><meta property="og:url" content="https://blog.nitesh.cc/meta-muse-glimmer-1-5-open-weights.html"><meta property="og:image" content="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1200&amp;q=80&amp;auto=format&amp;fit=crop"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{
+  --bg:#0b1220; --bg2:#0f172a; --surface:#16213a; --surface-2:#1e293b;
+  --border:rgba(148,163,184,.18); --text:#f1f5f9; --muted:#cbd5e1; --muted-2:#94a3b8;
+  --accent:#60a5fa; --accent-2:#a78bfa; --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;position:relative}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.menu-btn{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:#fff;font:600 .95rem 'Poppins',sans-serif;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:rgba(96,165,250,.14);color:#fff}
+.page-header{text-align:center;padding:64px 20px 56px;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.page-header h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.2;letter-spacing:-.01em;color:#fff;max-width:860px;margin:0 auto 12px}
+.page-header p{font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.6;color:#dbeafe;max-width:720px;margin:auto}
+.container{max-width:900px;margin:auto;padding:44px 20px 24px}
+.container>p{color:var(--muted);margin-bottom:20px}
+.card{background:var(--surface-2);border:1px solid var(--border);padding:26px;border-radius:15px;margin:20px 0;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.45)}
+.card h2{color:var(--accent);font-size:1.25rem;line-height:1.4;margin-bottom:8px}
+.card p{color:var(--muted)}
+.card strong{color:#e2e8f0}
+.post-img{width:100%;height:auto;border-radius:15px;border:1px solid var(--border);margin:20px 0 8px;display:block}
+.img-caption{color:var(--muted-2);font-size:.9rem;text-align:center;margin-bottom:8px}
+.steps ol{color:var(--muted);margin:4px 0 8px 22px}
+.steps ol li{margin-bottom:10px}
+.steps ol li strong{color:#e2e8f0}
+.download-box{text-align:center}
+.container>h2{color:#fff;font-size:clamp(1.4rem,3.5vw,1.7rem);line-height:1.3;margin:36px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;text-decoration:none;border-radius:12px;font-weight:600;font-size:1rem;margin-top:20px;transition:filter .2s ease}
+.btn:hover{filter:brightness(1.1)}
+footer{text-align:center;padding:32px 20px;margin-top:44px;border-top:1px solid #334155;color:var(--muted-2);font-size:.95rem}
+footer nav{margin-top:12px}
+footer nav a{color:var(--muted);text-decoration:none;margin:0 8px;display:inline-block;padding:6px 4px}
+footer nav a:hover{color:#fff}
+@media(max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0f172a;border-bottom:1px solid var(--border);padding:8px 12px 12px}
+  .nav-links li{display:block}
+  .nav-links a{display:flex;width:100%}
+  .menu-toggle:checked ~ .nav-links{display:flex}
+  .page-header{padding:52px 20px 44px}
+}
+@media(max-width:640px){
+  .container{padding:36px 16px 20px}
+  .card{padding:22px 20px}
+  .btn{width:100%}
+}
+@media(max-width:380px){
+  .brand{font-size:1.05rem}
+  .card{padding:20px 16px}
+}
+</style>
+<link rel="stylesheet" href="signal.css">
+</head><body class="signal-post"><header class="site-nav"><div class="nav-inner"><a class="brand" href="index.html">Nitesh <span>Blog</span></a><input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu"><label class="menu-btn" for="menu-toggle" aria-hidden="true">&#9776; Menu</label><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="10-free-ai-tools.html">AI Tools</a></li><li><a href="useful-websites.html">Useful Websites</a></li><li><a href="windows-11-tricks.html">Windows 11</a></li><li><a href="xlookup-guide.html">XLOOKUP Guide</a></li></ul></div></header><main><header class="page-header"><h1>Meta Muse Glimmer 1.5: A 30B Open-Weight AI That Runs Offline on Your PC</h1><p>Released 18 December 2026 under Apache 2.0, free to download</p></header><div class="container"><p>Meta Superintelligence Labs released Muse Glimmer 1.5 on 18 December 2026, a roughly 30-billion-parameter open-weight model designed to run locally and offline on a single consumer GPU or a well-specced Mac. The weights are free under the Apache 2.0 licence with no revenue threshold for commercial use, it accepts text, image and video input, and it carries a context window of over 1 million tokens. For anyone who wants a capable AI agent without sending data to the cloud, this is one of the most interesting releases of the month.</p><figure><img class="post-img" src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="A robot representing a local AI model running on your own hardware" loading="lazy"><figcaption class="img-caption">No cloud, no per-token bill — Glimmer 1.5&#x27;s 4-bit builds target 24-32GB consumer machines.</figcaption></figure><section class="card"><h2>1. What You Get</h2><p>Glimmer 1.5 keeps the Glimmer 1.0 architecture with new weights distilled from Meta&#x27;s larger Muse Wonder, plus a new ~1.8B vision encoder. Output is text only, and there is no audio in or out. Artificial Analysis scored it 31 on its Intelligence Index v5.1 at the xhigh tier — the highest of any open-weights model under 40B parameters in its tracking. Knowledge cutoff is 28 February 2026.</p></section><section class="card"><h2>2. Hardware: The Honest Numbers</h2><p>The full BF16 weights need about 59GB, which is workstation territory. The realistic route is the official 4-bit builds (INT4 and NVFP4): Meta says weights plus a 1M-token 4-bit KV cache come to roughly 22GB, so a 32GB machine (RTX 5090, M4/M5 Mac) holds the full context, and a 24GB GPU like an RTX 4090 runs 512K context. Each build ships with a DFlash-2 drafter model for faster speculative decoding.</p></section><section class="card"><h2>3. How to Run It</h2><p>Meta released muse-inference, its own open-source engine: install it, pull the model, and serve a local HTTP endpoint with tool calling. Ollama also lists muse-glimmer-1.5 (about 19GB for the default tag) if you prefer a one-command setup — update Ollama first. Native support in llama.cpp, vLLM and SGLang was still landing at release, so check the model card&#x27;s getting-started guide before fighting an older build.</p></section><section class="card"><h2>4. Licence and Safety Notes</h2><p>Apache 2.0 covers the BF16 weights, both 4-bit builds, the drafter heads and the vision encoder, alongside a separate usage policy. Meta warns that open weights mean safeguards can be weakened by fine-tuning, and its safety results apply only to the released checkpoint. There is no official hosted API from Meta — your cost is your own hardware and electricity.</p></section><section class="card steps"><h2>Step-by-Step: How to Use It</h2><ol><li><strong>Check your hardware first:</strong> you want a 24GB+ GPU or a Mac with 32GB memory for the 4-bit builds.</li><li><strong>Open the official Hugging Face collection</strong> from the button below and pick INT4 (most hardware) or NVFP4 (NVIDIA Blackwell).</li><li><strong>Easiest start — Ollama:</strong> update Ollama, then run the muse-glimmer-1.5 model and chat locally, fully offline.</li><li><strong>Or use Meta's engine:</strong> install muse-inference, pull glimmer_1_5, and start the local server for tool calling and multi-session use.</li><li><strong>Test it on your real work</strong> — coding, document questions, image understanding — and compare with the cloud model you pay for now.</li></ol></section><section class="card download-box"><h2>Download From the Official Hugging Face Collection</h2><p>The weights are published by Meta in the official Muse Glimmer 1.5 collection on Hugging Face, under Apache 2.0. Download only from the meta-models account — avoid random re-uploads and modified &#x27;abliterated&#x27; copies.</p><a class="btn" href="https://huggingface.co/collections/meta-models/muse-glimmer-15" target="_blank" rel="noopener">Open Meta&#x27;s official model collection</a></section><h2>Final Thoughts</h2><p>Muse Glimmer 1.5 makes private, offline AI genuinely capable on hardware many people already own. If you have a 24GB GPU or a 32GB Mac, download the 4-bit build and see how far local AI has come.</p><p><a href="index.html">&larr; Back to all articles</a></p></div></main><footer><p>&copy; 2026 Nitesh Blog — Tech tricks, AI tools and productivity hacks.</p><nav><a href="index.html">Home</a><a href="10-free-ai-tools.html">AI Tools</a><a href="useful-websites.html">Useful Websites</a><a href="windows-11-tricks.html">Windows 11</a><a href="xlookup-guide.html">XLOOKUP Guide</a></nav></footer></body></html>
