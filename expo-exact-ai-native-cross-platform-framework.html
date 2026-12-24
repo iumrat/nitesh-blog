@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9620276879448301" crossorigin="anonymous"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Expo Exact: An AI-Native Framework for Native Apps From One Codebase | Nitesh Blog</title><meta name="description" content="Expo Exact is an alpha, AI-agent-native framework: UI in the Contract language, Rust runtime, native iOS, Android, web and desktop from one codebase."><meta property="og:title" content="Expo Exact: An AI-Native Framework for Native Apps From One Codebase | Nitesh Blog"><meta property="og:description" content="Expo Exact is an alpha, AI-agent-native framework: UI in the Contract language, Rust runtime, native iOS, Android, web and desktop from one codebase."><meta property="og:type" content="article"><meta property="og:url" content="https://blog.nitesh.cc/expo-exact-ai-native-cross-platform-framework.html"><meta property="og:image" content="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&amp;q=80&amp;auto=format&amp;fit=crop"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{
+  --bg:#0b1220; --bg2:#0f172a; --surface:#16213a; --surface-2:#1e293b;
+  --border:rgba(148,163,184,.18); --text:#f1f5f9; --muted:#cbd5e1; --muted-2:#94a3b8;
+  --accent:#60a5fa; --accent-2:#a78bfa; --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;position:relative}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.menu-btn{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:#fff;font:600 .95rem 'Poppins',sans-serif;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:rgba(96,165,250,.14);color:#fff}
+.page-header{text-align:center;padding:64px 20px 56px;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.page-header h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.2;letter-spacing:-.01em;color:#fff;max-width:860px;margin:0 auto 12px}
+.page-header p{font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.6;color:#dbeafe;max-width:720px;margin:auto}
+.container{max-width:900px;margin:auto;padding:44px 20px 24px}
+.container>p{color:var(--muted);margin-bottom:20px}
+.card{background:var(--surface-2);border:1px solid var(--border);padding:26px;border-radius:15px;margin:20px 0;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.45)}
+.card h2{color:var(--accent);font-size:1.25rem;line-height:1.4;margin-bottom:8px}
+.card p{color:var(--muted)}
+.card strong{color:#e2e8f0}
+.post-img{width:100%;height:auto;border-radius:15px;border:1px solid var(--border);margin:20px 0 8px;display:block}
+.img-caption{color:var(--muted-2);font-size:.9rem;text-align:center;margin-bottom:8px}
+.steps ol{color:var(--muted);margin:4px 0 8px 22px}
+.steps ol li{margin-bottom:10px}
+.steps ol li strong{color:#e2e8f0}
+.download-box{text-align:center}
+.container>h2{color:#fff;font-size:clamp(1.4rem,3.5vw,1.7rem);line-height:1.3;margin:36px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;text-decoration:none;border-radius:12px;font-weight:600;font-size:1rem;margin-top:20px;transition:filter .2s ease}
+.btn:hover{filter:brightness(1.1)}
+footer{text-align:center;padding:32px 20px;margin-top:44px;border-top:1px solid #334155;color:var(--muted-2);font-size:.95rem}
+footer nav{margin-top:12px}
+footer nav a{color:var(--muted);text-decoration:none;margin:0 8px;display:inline-block;padding:6px 4px}
+footer nav a:hover{color:#fff}
+@media(max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0f172a;border-bottom:1px solid var(--border);padding:8px 12px 12px}
+  .nav-links li{display:block}
+  .nav-links a{display:flex;width:100%}
+  .menu-toggle:checked ~ .nav-links{display:flex}
+  .page-header{padding:52px 20px 44px}
+}
+@media(max-width:640px){
+  .container{padding:36px 16px 20px}
+  .card{padding:22px 20px}
+  .btn{width:100%}
+}
+@media(max-width:380px){
+  .brand{font-size:1.05rem}
+  .card{padding:20px 16px}
+}
+</style>
+<link rel="stylesheet" href="signal.css">
+</head><body class="signal-post"><header class="site-nav"><div class="nav-inner"><a class="brand" href="index.html">Nitesh <span>Blog</span></a><input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu"><label class="menu-btn" for="menu-toggle" aria-hidden="true">&#9776; Menu</label><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="10-free-ai-tools.html">AI Tools</a></li><li><a href="useful-websites.html">Useful Websites</a></li><li><a href="windows-11-tricks.html">Windows 11</a></li><li><a href="xlookup-guide.html">XLOOKUP Guide</a></li></ul></div></header><main><header class="page-header"><h1>Expo Exact: An AI-Native Framework for Native Apps From One Codebase</h1><p>The Expo team&#x27;s Rust framework and Contract language drew wide attention on 23-24 December 2026 - still alpha</p></header><div class="container"><p>Exact is a new open-source framework from the Expo team, the people behind the Expo framework for React Native. It drew wide coverage on 23-24 December 2026 because of an unusual bet: instead of JavaScript screens, you declare your app&#x27;s UI, data queries and state in a new strongly typed language called Contract, which compiles into a plan for a Rust runtime. The result aims to be truly native apps for iOS, Android, web and desktop from a single codebase - with AI agents as first-class developers.</p><figure><img class="post-img" src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="A person holding a smartphone, representing building native mobile apps from one codebase" loading="lazy"><figcaption class="img-caption">One codebase, genuinely native apps - and a language designed for AI agents to write.</figcaption></figure><section class="card"><h2>1. Contract: A Language Built to Be Analysed</h2><p>Contract is indentation-based and deliberately constrained: no recursive loops, no hidden effect chains, no arbitrary JavaScript in the UI layer. Because of those limits, the compiler knows every dependency at build time and updates only what changed. App logic lives in TypeScript or Rust, or as plain web requests declared inside the Contract file. There is no React and no JSX - Exact is its own runtime, separate from React Native and the Expo SDK.</p></section><section class="card"><h2>2. Why Agents Are the Point</h2><p>Contract is designed to be easy for AI agents to write and debug: compiler errors teach the grammar step by step, and built-in tools let agents inspect the UI tree, layout and screenshots to verify what they built. Since no model has Exact in its training data, the project leans on strict types, clear errors and agent-readable docs instead of memorised patterns. That is the real experiment here - a framework designed for a world where agents write much of the code.</p></section><section class="card"><h2>3. Status: Alpha, Build From Source</h2><p>Be clear-eyed about maturity: Exact is pre-1.0, still in alpha preview, and changes daily. There is no packaged release to install - you clone the repository and build from a checkout, which needs Rust and the Bun version the repo pins, plus Xcode for Apple platforms. iOS, macOS and web support are the most mature; other targets are less polished, and early adopters report minor visual bugs. The licence is MIT.</p></section><section class="card"><h2>4. Should You Use It for a Real App?</h2><p>Not for a production app your business depends on - not yet. Expo itself cautions against large companies switching right now, and the existing Expo framework for React Native is staying. Exact is worth a weekend experiment if you build apps with AI agents and want to see where agent-native tooling is heading, and worth watching if cross-platform native performance is your bottleneck.</p></section><section class="card steps"><h2>Step-by-Step: How to Use It</h2><ol><li><strong>Read the official docs first</strong> at exact.expo.dev to understand Contract and the current platform support.</li><li><strong>Open the official GitHub repository</strong> from the button below (expo/exact) and check the README for the exact toolchain versions it pins.</li><li><strong>Clone the repository</strong> with git clone https://github.com/expo/exact.git - there is no installer or packaged release yet.</li><li><strong>Install Rust via rustup and the pinned Bun version;</strong> for iOS or macOS builds you also need Xcode with a recent Swift version.</li><li><strong>Build and run one of the sample apps</strong> from the repo before writing your own Contract code.</li><li><strong>Try one small screen with your AI coding agent,</strong> using the compiler errors and UI inspection tools, and judge the workflow yourself - keeping it away from production for now.</li></ol></section><section class="card download-box"><h2>Get Expo Exact on GitHub (Official)</h2><p>Exact is free and MIT-licensed, but alpha: you build it from source. The button opens the Expo team&#x27;s official GitHub repository. Documentation lives at exact.expo.dev - read the README&#x27;s status warnings before you start.</p><a class="btn" href="https://github.com/expo/exact" target="_blank" rel="noopener">Open Expo Exact on GitHub</a></section><h2>Final Thoughts</h2><p>Exact is one of the most interesting framework ideas of the year - a constrained language, a Rust runtime and tooling built for AI agents - but it is an alpha experiment, not a React Native replacement today. Experiment freely, ship carefully.</p><p><a href="index.html">&larr; Back to all articles</a></p></div></main><footer><p>&copy; 2026 Nitesh Blog — Tech tricks, AI tools and productivity hacks.</p><nav><a href="index.html">Home</a><a href="10-free-ai-tools.html">AI Tools</a><a href="useful-websites.html">Useful Websites</a><a href="windows-11-tricks.html">Windows 11</a><a href="xlookup-guide.html">XLOOKUP Guide</a></nav></footer></body></html>

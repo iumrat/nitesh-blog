@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9620276879448301" crossorigin="anonymous"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Google GemJam: Free Open-Source Skills That Teach AI Agents Music | Nitesh Blog</title><meta name="description" content="Google Creative Lab open-sourced GemJam: eight free skills that teach AI agents music theory, MIDI, sheet music and browser audio, plus five example apps."><meta property="og:title" content="Google GemJam: Free Open-Source Skills That Teach AI Agents Music | Nitesh Blog"><meta property="og:description" content="Google Creative Lab open-sourced GemJam: eight free skills that teach AI agents music theory, MIDI, sheet music and browser audio, plus five example apps."><meta property="og:type" content="article"><meta property="og:url" content="https://blog.nitesh.cc/google-gemjam-open-source-music-agent-skills.html"><meta property="og:image" content="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=1200&amp;q=80&amp;auto=format&amp;fit=crop"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{
+  --bg:#0b1220; --bg2:#0f172a; --surface:#16213a; --surface-2:#1e293b;
+  --border:rgba(148,163,184,.18); --text:#f1f5f9; --muted:#cbd5e1; --muted-2:#94a3b8;
+  --accent:#60a5fa; --accent-2:#a78bfa; --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;position:relative}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.menu-btn{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:#fff;font:600 .95rem 'Poppins',sans-serif;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:rgba(96,165,250,.14);color:#fff}
+.page-header{text-align:center;padding:64px 20px 56px;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.page-header h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.2;letter-spacing:-.01em;color:#fff;max-width:860px;margin:0 auto 12px}
+.page-header p{font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.6;color:#dbeafe;max-width:720px;margin:auto}
+.container{max-width:900px;margin:auto;padding:44px 20px 24px}
+.container>p{color:var(--muted);margin-bottom:20px}
+.card{background:var(--surface-2);border:1px solid var(--border);padding:26px;border-radius:15px;margin:20px 0;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.45)}
+.card h2{color:var(--accent);font-size:1.25rem;line-height:1.4;margin-bottom:8px}
+.card p{color:var(--muted)}
+.card strong{color:#e2e8f0}
+.post-img{width:100%;height:auto;border-radius:15px;border:1px solid var(--border);margin:20px 0 8px;display:block}
+.img-caption{color:var(--muted-2);font-size:.9rem;text-align:center;margin-bottom:8px}
+.steps ol{color:var(--muted);margin:4px 0 8px 22px}
+.steps ol li{margin-bottom:10px}
+.steps ol li strong{color:#e2e8f0}
+.download-box{text-align:center}
+.container>h2{color:#fff;font-size:clamp(1.4rem,3.5vw,1.7rem);line-height:1.3;margin:36px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;text-decoration:none;border-radius:12px;font-weight:600;font-size:1rem;margin-top:20px;transition:filter .2s ease}
+.btn:hover{filter:brightness(1.1)}
+footer{text-align:center;padding:32px 20px;margin-top:44px;border-top:1px solid #334155;color:var(--muted-2);font-size:.95rem}
+footer nav{margin-top:12px}
+footer nav a{color:var(--muted);text-decoration:none;margin:0 8px;display:inline-block;padding:6px 4px}
+footer nav a:hover{color:#fff}
+@media(max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0f172a;border-bottom:1px solid var(--border);padding:8px 12px 12px}
+  .nav-links li{display:block}
+  .nav-links a{display:flex;width:100%}
+  .menu-toggle:checked ~ .nav-links{display:flex}
+  .page-header{padding:52px 20px 44px}
+}
+@media(max-width:640px){
+  .container{padding:36px 16px 20px}
+  .card{padding:22px 20px}
+  .btn{width:100%}
+}
+@media(max-width:380px){
+  .brand{font-size:1.05rem}
+  .card{padding:20px 16px}
+}
+</style>
+<link rel="stylesheet" href="signal.css">
+</head><body class="signal-post"><header class="site-nav"><div class="nav-inner"><a class="brand" href="index.html">Nitesh <span>Blog</span></a><input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu"><label class="menu-btn" for="menu-toggle" aria-hidden="true">&#9776; Menu</label><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="10-free-ai-tools.html">AI Tools</a></li><li><a href="useful-websites.html">Useful Websites</a></li><li><a href="windows-11-tricks.html">Windows 11</a></li><li><a href="xlookup-guide.html">XLOOKUP Guide</a></li></ul></div></header><main><header class="page-header"><h1>Google GemJam: Free Open-Source Skills That Teach AI Agents Music</h1><p>Google Creative Lab released eight music skills on GitHub, reported 23 December 2026</p></header><div class="container"><p>Google Creative Lab has open-sourced GemJam, a free set of eight skills that teach AI agents how to build browser music apps. A skill here is a folder of structured instructions, reference guides and helper scripts that a coding agent reads before starting a job. GemJam was reported on 23 December 2026 and is aimed at developers and AI agent environments, not at listeners - there is no consumer app to install.</p><figure><img class="post-img" src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Music production equipment and a keyboard, representing building music apps with AI agents" loading="lazy"><figcaption class="img-caption">Not a song generator - a toolkit that teaches coding agents how music actually works.</figcaption></figure><section class="card"><h2>1. The Eight Skills</h2><p>The collection covers symbolic MIDI and music theory (beat-based music data, pitch spelling, key detection, clip validation), sheet-music engraving with readable VexFlow scores, piano-roll visualisation with note grids and playheads, Web Audio synthesis and transport with sampled instruments and metronomes, an interactive piano keyboard with pointer, computer-keyboard and Web MIDI input, MIDI capture and assessment with pitch and timing feedback, Gemini-generated theory exercises and drills, and harmonic analysis that pulls key, tempo, downbeats and chords from recordings.</p></section><section class="card"><h2>2. Five Example Apps Included</h2><p>The repository ships five runnable Next.js examples: Music Chat, where you discuss musical ideas with Gemini and hear them played back; Harmony Coach for interactive lessons; an Audio Reactive Playground that turns sound into moving shapes; a 3D Puppet Choir; and a Jazz Trio with sampled piano, upright bass and drums. Running them needs Node.js 20.9 or later and npm, and the features that call Gemini need your own API key.</p></section><section class="card"><h2>3. How Developers Use It</h2><p>For agents that discover skills in a project&#x27;s .agents/skills folder, you copy the GemJam skill folders there; other agents take them in their own skills directory, and a plugin manifest identifies the set to Google&#x27;s Antigravity. Then you describe the music feature you want - a practice app, a chord trainer, a piano-roll editor - and the agent builds it using the theory, notation and audio guidance in the skills instead of guessing.</p></section><section class="card"><h2>4. Licence and Limits, Read Carefully</h2><p>The code and skill documents are under the Apache License 2.0, but that licence grants no rights to third-party musical compositions, sheet music, arrangements, lyrics, MIDI files or sound recordings - you are responsible for rights to anything you put in or generate. Google also states the project is not an officially supported Google product, so expect a creative-lab experiment, not a maintained platform.</p></section><section class="card steps"><h2>Step-by-Step: How to Use It</h2><ol><li><strong>Open the official GitHub repository</strong> from the button below (googlecreativelab/agent-skills) and read the README first.</li><li><strong>Clone or download the repository</strong> and look through the eight GemJam skill folders to see which ones your project needs.</li><li><strong>Copy the skill folders</strong> into your project's <strong>.agents/skills</strong> directory, or your agent's own skills folder.</li><li><strong>Ask your coding agent to build one small thing</strong> - for example a piano keyboard with a metronome, or a chord-progression trainer - using the GemJam skills.</li><li><strong>To run the examples,</strong> install Node.js 20.9 or later, then follow the README's npm instructions for Music Chat or Harmony Coach; add a Gemini API key only for the features that need it.</li><li><strong>Use only original or public-domain music</strong> in what you build, unless you have the rights to the material.</li></ol></section><section class="card download-box"><h2>Download GemJam on GitHub (Official)</h2><p>GemJam is free and open source under Apache 2.0. The button opens Google Creative Lab&#x27;s official GitHub repository, where you can clone the skills and example apps. Avoid re-uploaded copies elsewhere.</p><a class="btn" href="https://github.com/googlecreativelab/agent-skills" target="_blank" rel="noopener">Open GemJam on GitHub</a></section><h2>Final Thoughts</h2><p>GemJam will not write you a hit song, but it gives coding agents real music knowledge - theory, notation, MIDI and browser audio - for free. If you build learning or practice tools, this is a strong, honest starting kit.</p><p><a href="index.html">&larr; Back to all articles</a></p></div></main><footer><p>&copy; 2026 Nitesh Blog — Tech tricks, AI tools and productivity hacks.</p><nav><a href="index.html">Home</a><a href="10-free-ai-tools.html">AI Tools</a><a href="useful-websites.html">Useful Websites</a><a href="windows-11-tricks.html">Windows 11</a><a href="xlookup-guide.html">XLOOKUP Guide</a></nav></footer></body></html>
