@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9620276879448301" crossorigin="anonymous"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Neutrino-2: A 26.4B Reasoning Model Squeezed Into 4.8 GB for Your Laptop | Nitesh Blog</title><meta name="description" content="Neutrino-2 compresses a 26.4B reasoning model to 4.8 GB for local use, with 131K context in 6.3 GB RAM. Install steps, hardware and licence limits."><meta property="og:title" content="Neutrino-2: A 26.4B Reasoning Model Squeezed Into 4.8 GB for Your Laptop | Nitesh Blog"><meta property="og:description" content="Neutrino-2 compresses a 26.4B reasoning model to 4.8 GB for local use, with 131K context in 6.3 GB RAM. Install steps, hardware and licence limits."><meta property="og:type" content="article"><meta property="og:url" content="https://blog.nitesh.cc/fermion-neutrino-2-local-reasoning-model-collider.html"><meta property="og:image" content="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1200&amp;q=80&amp;auto=format&amp;fit=crop"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{
+  --bg:#0b1220; --bg2:#0f172a; --surface:#16213a; --surface-2:#1e293b;
+  --border:rgba(148,163,184,.18); --text:#f1f5f9; --muted:#cbd5e1; --muted-2:#94a3b8;
+  --accent:#60a5fa; --accent-2:#a78bfa; --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;position:relative}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.menu-btn{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:#fff;font:600 .95rem 'Poppins',sans-serif;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover,.nav-links a[aria-current="page"]{background:rgba(96,165,250,.14);color:#fff}
+.page-header{text-align:center;padding:64px 20px 56px;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.page-header h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.2;letter-spacing:-.01em;color:#fff;max-width:860px;margin:0 auto 12px}
+.page-header p{font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.6;color:#dbeafe;max-width:720px;margin:auto}
+.container{max-width:900px;margin:auto;padding:44px 20px 24px}
+.container>p{color:var(--muted);margin-bottom:20px}
+.card{background:var(--surface-2);border:1px solid var(--border);padding:26px;border-radius:15px;margin:20px 0;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.45)}
+.card h2{color:var(--accent);font-size:1.25rem;line-height:1.4;margin-bottom:8px}
+.card p{color:var(--muted)}
+.card strong{color:#e2e8f0}
+.post-img{width:100%;height:auto;border-radius:15px;border:1px solid var(--border);margin:20px 0 8px;display:block}
+.img-caption{color:var(--muted-2);font-size:.9rem;text-align:center;margin-bottom:8px}
+.steps ol{color:var(--muted);margin:4px 0 8px 22px}
+.steps ol li{margin-bottom:10px}
+.steps ol li strong{color:#e2e8f0}
+.download-box{text-align:center}
+.container>h2{color:#fff;font-size:clamp(1.4rem,3.5vw,1.7rem);line-height:1.3;margin:36px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;text-decoration:none;border-radius:12px;font-weight:600;font-size:1rem;margin-top:20px;transition:filter .2s ease}
+.btn:hover{filter:brightness(1.1)}
+footer{text-align:center;padding:32px 20px;margin-top:44px;border-top:1px solid #334155;color:var(--muted-2);font-size:.95rem}
+footer nav{margin-top:12px}
+footer nav a{color:var(--muted);text-decoration:none;margin:0 8px;display:inline-block;padding:6px 4px}
+footer nav a:hover{color:#fff}
+@media(max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0f172a;border-bottom:1px solid var(--border);padding:8px 12px 12px}
+  .nav-links li{display:block}
+  .nav-links a{display:flex;width:100%}
+  .menu-toggle:checked ~ .nav-links{display:flex}
+  .page-header{padding:52px 20px 44px}
+}
+@media(max-width:640px){
+  .container{padding:36px 16px 20px}
+  .card{padding:22px 20px}
+  .btn{width:100%}
+}
+@media(max-width:380px){
+  .brand{font-size:1.05rem}
+  .card{padding:20px 16px}
+}
+</style>
+<link rel="stylesheet" href="signal.css">
+</head><body class="signal-post"><header class="site-nav"><div class="nav-inner"><a class="brand" href="index.html">Nitesh <span>Blog</span></a><input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu"><label class="menu-btn" for="menu-toggle" aria-hidden="true">&#9776; Menu</label><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="10-free-ai-tools.html">AI Tools</a></li><li><a href="useful-websites.html">Useful Websites</a></li><li><a href="windows-11-tricks.html">Windows 11</a></li><li><a href="xlookup-guide.html">XLOOKUP Guide</a></li></ul></div></header><main><header class="page-header"><h1>Neutrino-2: A 26.4B Reasoning Model Squeezed Into 4.8 GB for Your Laptop</h1><p>Fermion Research released it on 23-24 December 2026 with the open-source Collider agent CLI</p></header><div class="container"><p>Fermion Research released Neutrino-2 on 23-24 December 2026, and it is one of the week&#x27;s most talked-about local-AI launches. It is a 26.4-billion-parameter looped reasoning model, built on Thinking Machines Lab&#x27;s Inkling-2-Mini, compressed about 11 times from its 16-bit weights down to 4.8 GB. Fermion says it retains 98.8 percent of the official 19.5 GB release&#x27;s accuracy across nine benchmarks, and it ships with Fermion-KV cache compression and Collider, an open-source local agent CLI, in one pip package.</p><figure><img class="post-img" src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="A laptop on a desk, representing running a large reasoning model locally without the cloud" loading="lazy"><figcaption class="img-caption">Frontier-style reasoning that fits on a fanless laptop - if the claims hold up.</figcaption></figure><section class="card"><h2>1. The Claims, With Attribution</h2><p>Across 11,689 evaluation prompts covering reasoning, maths, coding, instruction following, tool use and multilingual tasks, Fermion reports Neutrino-2 averaging 86.97 percent against 88.01 percent for the official release, with zero repetition loops. Fermion-KV is said to fit a full 131,072-token context into 6.3 GB of total RAM, and the company reports over 100 tokens per second on a fanless 16 GB Apple M5 MacBook Air using its draft head. All of these numbers are Fermion&#x27;s own measurements inside its own runtime - promising, but not yet independently reproduced, and older M1 and M2 Macs run it without the same speed optimisations yet.</p></section><section class="card"><h2>2. What You Install</h2><p>One command, pip install -U fermion-research, installs the fermion runtime, a local browser Studio, an OpenAI-compatible local server, and the collider agent CLI. Collider is Apache 2.0 and zero-dependency, with built-in workspace tools, custom Python tool plugins and MCP server support, and Fermion says it runs 100 percent on your machine with no API keys, telemetry or subscription. Supported hardware covers Apple silicon Macs and Linux or Windows machines with NVIDIA GPUs from the Turing generation with 8 GB or more of GPU memory; the fastest Mac results need macOS 26 and newer chips.</p></section><section class="card"><h2>3. The Licence Catch</h2><p>Only the Collider CLI is fully open source. The Neutrino-2 weights ship under the Fermion Community License 1.1: free for research, education and personal use, and for companies under 1 million US dollars in both annual revenue and funding, with a commercial licence required beyond that. The model also runs only through Fermion&#x27;s compiled runtime, not llama.cpp or MLX, and the compression method itself is undisclosed - so this is local and private, but not fully open in the way a GGUF release is.</p></section><section class="card"><h2>4. Who It Is For</h2><p>If you want a private reasoning assistant for documents, coding help or agent experiments without sending data to a cloud API, Neutrino-2 is exactly the shape of tool to test - small download, long context, local agent included. Just verify the speed and quality on your own machine and your own tasks, and check the licence before any commercial use.</p></section><section class="card steps"><h2>Step-by-Step: How to Use It</h2><ol><li><strong>Check your hardware:</strong> an Apple silicon Mac, or a Linux/Windows PC with an NVIDIA Turing-or-newer GPU with 8 GB or more of memory, and Python 3.10 to 3.14.</li><li><strong>Read Fermion's official changelog</strong> from the button below for the release notes, licence and supported platforms.</li><li><strong>Install the official package:</strong> pip install -U fermion-research</li><li><strong>Run fermion doctor</strong> to check your setup, then <strong>fermion chat neutrino-2</strong> for a first local conversation.</li><li><strong>Try the agent:</strong> run <strong>collider</strong> in your project folder, or <strong>fermion studio neutrino-2</strong> for the browser interface.</li><li><strong>For your own tools,</strong> start <strong>fermion serve neutrino-2 --kv auto</strong> for a local OpenAI-compatible server, and test speed and answers on tasks you can verify.</li></ol></section><section class="card download-box"><h2>Get Neutrino-2 (Official Fermion Research)</h2><p>The button opens Fermion Research&#x27;s official changelog with the Neutrino-2 release notes and links to the model, Collider and PyPI package. Install only via pip install -U fermion-research from PyPI, and read the Fermion Community License before commercial use.</p><a class="btn" href="https://www.fermionresearch.com/changelog/" target="_blank" rel="noopener">Open Fermion Research changelog</a></section><h2>Final Thoughts</h2><p>Neutrino-2 is the local-AI story of the week: a 26.4B reasoner in 4.8 GB with a free open-source agent CLI. The numbers are vendor-measured and the weights licence has a revenue cap, but for private, offline reasoning it is absolutely worth a test install.</p><p><a href="index.html">&larr; Back to all articles</a></p></div></main><footer><p>&copy; 2026 Nitesh Blog — Tech tricks, AI tools and productivity hacks.</p><nav><a href="index.html">Home</a><a href="10-free-ai-tools.html">AI Tools</a><a href="useful-websites.html">Useful Websites</a><a href="windows-11-tricks.html">Windows 11</a><a href="xlookup-guide.html">XLOOKUP Guide</a></nav></footer></body></html>
